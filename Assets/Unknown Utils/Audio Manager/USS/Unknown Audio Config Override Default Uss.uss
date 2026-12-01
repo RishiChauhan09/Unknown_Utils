@@ -1,6 +1,33 @@
 :root {
 }
 
+#unknown-audio-config > #main-tabview > #ClipsSettings > VisualElement > #trimSlider > .unity-min-max-slider__input > #unity-dragger {
+    background-color: rgba(0, 0, 0, 0.01);
+}
+
+#unknown-audio-config > #main-tabview > #ClipsSettings > VisualElement > #trimSlider > .unity-min-max-slider__input > #unity-dragger > #unity-thumb-min {
+    scale: 0.5 15;
+    transform-origin: right;
+    background-color: rgb(255, 255, 255);
+}
+
+#unknown-audio-config > #main-tabview > #ClipsSettings > VisualElement > #trimSlider > .unity-min-max-slider__input > #unity-dragger > #unity-thumb-max {
+    scale: 0.5 15;
+    transform-origin: left;
+    background-color: rgb(255, 255, 255);
+}
+
+#unknown-audio-config > #main-tabview > #ClipsSettings > VisualElement > #trimSlider > .unity-min-max-slider__input > #unity-tracker {
+    background-color: rgba(0, 0, 0, 0.01);
+}
+
+#unknown-audio-config > #main-tabview > #ClipsSettings > VisualElement > #trimSlider > .unity-min-max-slider__input:focus > #unity-dragger {
+    border-left-color: rgba(0, 0, 0, 0);
+    border-right-color: rgba(0, 0, 0, 0);
+    border-top-color: rgba(0, 0, 0, 0);
+    border-bottom-color: rgba(0, 0, 0, 0);
+}
+
 #unknown-audio-config > #main-tabview > .unity-tab-view__content-viewport {
     width: 100%;
     border-top-left-radius: 6px;

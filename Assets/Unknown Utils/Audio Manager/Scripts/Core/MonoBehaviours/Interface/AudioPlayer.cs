@@ -100,6 +100,11 @@ namespace Unknown.Manager.AudioManager {
         /// </summary>
         public abstract AudioPlayer SetDefaultParent(Transform parent);
 
+        /// <summary>
+        /// Sets priority to audio source of this audio player
+        /// </summary>
+        public abstract AudioPlayer SetPriority(int priority);
+
         #endregion
 
         #region event methods

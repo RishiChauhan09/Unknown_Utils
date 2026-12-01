@@ -53,26 +53,28 @@ namespace Unknown.Manager.AudioManager {
             audioPlayer.SetupAudio3DSettings(audioConfig.GetAudio3DSettings());
 
             if(audioConfig.IsLooped()) {
-                audioPlayer.SetAudioConfig(audioConfig).SetDelay(delay).Play().OnLoopStep(() => {
-                    if(audioConfig.IsSameAudioLooped()) {
-                        audioPlayer.Restart();
+                audioPlayer.SetAudioConfig(audioConfig).SetDelay(delay).Play().SetPriority(audioConfig.GetPriority())
+                    .OnLoopStep(() => {
+                        if(audioConfig.IsSameAudioLooped()) {
+                            audioPlayer.Restart();
 
-                    } else {
-                        Play(audioID);
-                    }
+                        } else {
+                            Play(audioID);
+                        }
 
-                }).OnAudioEnded(() => {                 // this is when audio is stopped manually
-                    audioPlayerPool.Release(audioPlayer);
+                    }).OnAudioEnded(() => {                 // this is when audio is stopped manually
+                        audioPlayerPool.Release(audioPlayer);
 
-                    RemoveFromRuntime(audioID, audioPlayer);
-                });
+                        RemoveFromRuntime(audioID, audioPlayer);
+                    });
 
             } else {
-                audioPlayer.SetAudioConfig(audioConfig).SetDelay(delay).Play().OnAudioEnded(() => {
-                    audioPlayerPool.Release(audioPlayer);
+                audioPlayer.SetAudioConfig(audioConfig).SetDelay(delay).Play().SetPriority(audioConfig.GetPriority())
+                    .OnAudioEnded(() => {
+                        audioPlayerPool.Release(audioPlayer);
 
-                    RemoveFromRuntime(audioID, audioPlayer);
-                });
+                        RemoveFromRuntime(audioID, audioPlayer);
+                    });
             }
 
             // adding to current playing audioplayers

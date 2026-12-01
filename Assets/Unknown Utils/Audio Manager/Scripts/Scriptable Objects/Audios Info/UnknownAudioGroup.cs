@@ -77,6 +77,9 @@ namespace Unknown.Manager.AudioManager {
         /// Adds audio config to this group
         /// </summary>
         public void AddConfig(UnknownAudioConfig config) {
+            if(audioConfigs.Contains(config))
+                return;
+
             audioConfigs.Add(config);
             CheckDuplicate();
         }
@@ -92,6 +95,34 @@ namespace Unknown.Manager.AudioManager {
             }
 
             return null;
+        }
+
+        /// <summary>
+        /// Updating missing configs in this audio group
+        /// </summary>
+        public void UpdateMissing() {
+            for(int i = audioConfigs.Count - 1; i >= 0; i--) {
+                if(audioConfigs[i] is null) {
+                    audioConfigs.RemoveAt(i);
+                }
+            }
+        }
+
+        /// <summary>
+        /// Checks if there is any audio config of same name
+        /// </summary>
+        public bool HasAudioConfigOfName(string name) {
+            foreach(UnknownAudioConfig config in audioConfigs) {
+                if(config.GetAudioID().id == name)
+                    return true;
+            }
+
+            return false;
+        }
+
+
+        public static class NameOf {
+            public static string AudioGroupName = nameof(groupName);
         }
 
     }

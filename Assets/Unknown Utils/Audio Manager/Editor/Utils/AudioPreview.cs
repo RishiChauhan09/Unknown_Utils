@@ -1,7 +1,8 @@
 #if UNITY_EDITOR
+using System;
+using System.Reflection;
 using UnityEditor;
 using UnityEngine;
-using System.Reflection;
 
 public static class AudioPreview {
 
@@ -49,59 +50,89 @@ public static class AudioPreview {
 
     #region preview image generation
 
-    public static float[] GetWaveform(AudioClip audio, int size, float sat) {
+    public static float[] GetWaveform(AudioClip audio, int size, float sensitivity = 1f) {
+        if(audio == null || size <= 0)
+            return Array.Empty<float>();
+
         int channels = audio.channels;
-        float[] samples = new float[audio.samples * channels];
+        int totalSamples = audio.samples * channels;
+
+        float[] samples = new float[totalSamples];
         audio.GetData(samples, 0);
 
         float[] waveform = new float[size];
+        int[] counts = new int[size];
+
         int packSize = Mathf.Max(1, audio.samples / size);
 
-        // Sum absolute amplitude per bucket (all channels combined)
         for(int i = 0; i < samples.Length; i++) {
             int frame = i / channels;
             int bucket = Mathf.Min(frame / packSize, size - 1);
+
             waveform[bucket] += Mathf.Abs(samples[i]);
+            counts[bucket]++;
         }
 
-        // Find the peak bucket
         float max = 0f;
-        for(int i = 0; i < size; i++)
-            if(waveform[i] > max) max = waveform[i];
 
-        // Normalize and clamp
+        for(int i = 0; i < size; i++) {
+            if(counts[i] > 0)
+                waveform[i] /= counts[i];
+
+            max = Mathf.Max(max, waveform[i]);
+        }
+
         if(max > 0f) {
-            float scale = 1f / (max * sat);
+            float scale = Mathf.Max(0f, sensitivity) / max;
+
             for(int i = 0; i < size; i++)
-                waveform[i] = Mathf.Min(waveform[i] * scale, 1f);
+                waveform[i] = Mathf.Clamp01(waveform[i] * scale);
         }
 
         return waveform;
     }
 
-    public static Texture2D PaintWaveformSpectrum(float[] waveform, int height, Color c) {
-        int width = waveform.Length;
-        Texture2D tex = new Texture2D(width, height, TextureFormat.RGBA32, false);
+    public static Texture2D PaintWaveformSpectrum(float[] waveform, int height, Color color) {
+        if(waveform == null || waveform.Length == 0 || height <= 0)
+            return null;
 
-        // Start with a fully transparent texture
+        int width = waveform.Length;
+
+        Texture2D texture = new Texture2D(
+            width,
+            height,
+            TextureFormat.RGBA32,
+            false
+        );
+
+        texture.filterMode = FilterMode.Point;
+        texture.wrapMode = TextureWrapMode.Clamp;
+
         Color[] pixels = new Color[width * height];
-        for(int i = 0; i < pixels.Length; i++)
-            pixels[i] = Color.clear;
 
         int mid = height / 2;
+
         for(int x = 0; x < width; x++) {
-            int half = Mathf.RoundToInt(waveform[x] * mid);
+            int half = Mathf.RoundToInt(
+                Mathf.Clamp01(waveform[x]) * mid
+            );
+
             for(int y = 0; y <= half; y++) {
-                int up = Mathf.Min(mid + y, height - 1);
-                int down = Mathf.Max(mid - y, 0);
-                pixels[up * width + x] = c;
-                pixels[down * width + x] = c;
+                int up = mid + y;
+                int down = mid - y;
+
+                if(up < height)
+                    pixels[up * width + x] = color;
+
+                if(down >= 0)
+                    pixels[down * width + x] = color;
             }
         }
 
-        tex.SetPixels(pixels);
-        tex.Apply();
-        return tex;
+        texture.SetPixels(pixels);
+        texture.Apply(false, false);
+
+        return texture;
     }
 
     #endregion

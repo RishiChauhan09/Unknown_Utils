@@ -9,7 +9,7 @@ namespace Unknown.Manager.AudioManager {
         [MenuItem("Tools/Unknown Utils/Audio Manager/Refresh Database")]
         public static void RefreshDatabase() {
 
-            AudioDatabase database = FindDatabase();
+            AudioDatabase database = AudioDatabase.GetDatabase();
 
             if(database == null) {
                 Debug.LogError("AudioDatabase not found!");
@@ -34,12 +34,6 @@ namespace Unknown.Manager.AudioManager {
             }
 
             AssetDatabase.SaveAssets();
-        }
-
-
-        // Returns the AudioDatabase asset from Resources folder
-        private static AudioDatabase FindDatabase() {
-            return Resources.Load<AudioDatabase>(nameof(AudioDatabase));
         }
 
 

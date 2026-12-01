@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using UnityEngine;
 
 namespace Unknown.Manager.AudioManager {
@@ -6,18 +7,18 @@ namespace Unknown.Manager.AudioManager {
 
         private int currentAudioIndex = 0;
 
-        public IAudioClip PickAudio(IAudioClip[] audioClips, out int index) {
+        public IAudioClip PickAudio(List<IAudioClip> audioClips, out int index) {
             index = -1;
-            if(audioClips.Length == 0)
+            if(audioClips.Count == 0)
                 return null;
 
-            if(currentAudioIndex >= audioClips.Length)
-                currentAudioIndex = currentAudioIndex % audioClips.Length;
+            if(currentAudioIndex >= audioClips.Count)
+                currentAudioIndex = currentAudioIndex % audioClips.Count;
 
             IAudioClip clipData = audioClips[currentAudioIndex];
             index = currentAudioIndex;
 
-            currentAudioIndex = (currentAudioIndex + 1) % audioClips.Length;
+            currentAudioIndex = (currentAudioIndex + 1) % audioClips.Count;
             return clipData;
         }
 

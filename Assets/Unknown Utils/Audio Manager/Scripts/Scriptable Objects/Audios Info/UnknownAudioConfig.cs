@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using UnityEngine;
 
 namespace Unknown.Manager.AudioManager {
@@ -5,7 +6,7 @@ namespace Unknown.Manager.AudioManager {
     [CreateAssetMenu(fileName = "Audio Config", menuName = "Unknown/Audio Manager/Audio Config")]
     public class UnknownAudioConfig : ScriptableObject, IAudioConfig {
 
-        [SerializeField] private AudioID audioID;
+        [SerializeField] private AudioID audioID = new();
 
         // global settings variables
         [SerializeField] private Vector2 masterVolume;
@@ -14,16 +15,17 @@ namespace Unknown.Manager.AudioManager {
         [SerializeField] private bool loopSameAudio;
         [SerializeField] private RandomFlags randomFlags;
         [SerializeField] private AudioType audioType;
+        [SerializeField] private int audioPriority;
 
         // clip selection settings variables
         [SerializeField] private ClipSelectionStrategy clipSelectionStrategyType;
 
         // audio clips settings variables
-        [SerializeField] private UnknownAudioClip[] audioClips;
+        [SerializeField] private List<UnknownAudioClip> audioClips = new();
         [SerializeField] private Audio3DSettings audio3dSettings;
 
         // private variables
-        private IAudioClip[] cachedAudioClips;
+        private List<IAudioClip> cachedAudioClips;
         private IClipSelectionStrategy clipSelectionStrategy;
 
         private void OnEnable() {
@@ -69,7 +71,7 @@ namespace Unknown.Manager.AudioManager {
 
             clipSelectionStrategy.PickAudio(GetAudioClips(), out int index);
 
-            UnknownAudioClip audioClip = index >= 0 && index < audioClips.Length ? audioClips[index] : null;
+            UnknownAudioClip audioClip = index >= 0 && index < audioClips.Count ? audioClips[index] : null;
             if(audioClip == null) {
                 Debug.LogWarning("Audio clip is null " + index);
             }
@@ -87,7 +89,7 @@ namespace Unknown.Manager.AudioManager {
 
             clipSelectionStrategy.PickAudio(GetAudioClips(), out index);
 
-            UnknownAudioClip audioClip = index >= 0 && index < audioClips.Length ? audioClips[index] : null;
+            UnknownAudioClip audioClip = index >= 0 && index < audioClips.Count ? audioClips[index] : null;
             return audioClip;
         }
 
@@ -97,13 +99,9 @@ namespace Unknown.Manager.AudioManager {
 
         public AudioType GetAudioType() => audioType;
 
-        public IAudioClip[] GetAudioClips() {
+        public List<IAudioClip> GetAudioClips() {
             if(cachedAudioClips == null) {
-                cachedAudioClips = new IAudioClip[audioClips.Length];
-
-                for(int i = 0; i < audioClips.Length; i++) {
-                    cachedAudioClips[i] = audioClips[i];
-                }
+                cachedAudioClips = new List<IAudioClip>(audioClips);
             }
 
             return cachedAudioClips;
@@ -116,6 +114,10 @@ namespace Unknown.Manager.AudioManager {
 
         public Audio3DSettings GetAudio3DSettings() {
             return audio3dSettings;
+        }
+
+        public int GetPriority() {
+            return audioPriority;
         }
 
         #endregion
@@ -132,9 +134,7 @@ namespace Unknown.Manager.AudioManager {
 
         // Updates the Audio Config details
         private void UpdateAudioDetails() {
-            audioID.id = name;
-
-            if(audioClips == null || audioClips.Length == 0)
+            if(audioClips == null || audioClips.Count == 0)
                 return;
 
             foreach(UnknownAudioClip ac in audioClips) {
@@ -171,6 +171,18 @@ namespace Unknown.Manager.AudioManager {
 
             pitch.x = .9f;
             pitch.y = 1;
+
+            audioPriority = 128;
+        }
+
+        public void AddAudioClip(AudioClip clip) {
+            UnknownAudioClip uAudioCilp = new UnknownAudioClip();
+            uAudioCilp.audioClip = clip;
+            uAudioCilp.volume = 1;
+            uAudioCilp.startPosition = 0;
+            uAudioCilp.endPosition = 1;
+
+            audioClips.Add(uAudioCilp);
         }
 
         #endregion
@@ -186,6 +198,7 @@ namespace Unknown.Manager.AudioManager {
             public static string ClipSelectionStrategyType = nameof(clipSelectionStrategyType);
             public static string AudioClips = nameof(audioClips);
             public static string Audio3DSettings = nameof(audio3dSettings);
+            public static string AudioPriority = nameof(audioPriority);
         }
 
     }

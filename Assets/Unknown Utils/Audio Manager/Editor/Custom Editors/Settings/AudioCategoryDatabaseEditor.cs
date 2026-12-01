@@ -1,5 +1,6 @@
 using UnityEditor;
 using UnityEditor.UIElements;
+using UnityEngine;
 using UnityEngine.UIElements;
 
 namespace Unknown.Manager.AudioManager {
@@ -21,6 +22,11 @@ namespace Unknown.Manager.AudioManager {
 
             return root;
 
+        }
+
+        [MenuItem(UnknownNames.ToolbarPath + "/Audio Category Settings")]
+        public static void Open() {
+            Selection.activeObject = Resources.Load(nameof(AudioCategory));
         }
     }
 }

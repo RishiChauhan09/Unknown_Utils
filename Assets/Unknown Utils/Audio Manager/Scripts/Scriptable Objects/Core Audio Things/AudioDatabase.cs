@@ -7,7 +7,7 @@ namespace Unknown.Manager.AudioManager {
     //[CreateAssetMenu(fileName = "AudioDatabase", menuName = "Unknown/Audio Manager/AudioDatabase")]
     public class AudioDatabase : ScriptableObject {
 
-        public UnknownAudioGroup[] audioGroups;
+        public List<UnknownAudioGroup> audioGroups;
 
         /// <summary>
         /// Rebuilds the whole database using arrays of groups and configs.
@@ -43,7 +43,7 @@ namespace Unknown.Manager.AudioManager {
             UnknownAudioGroup[] newGroupArray = validGroups.ToArray();
 
             if(audioGroups == null || !audioGroups.SequenceEqual(newGroupArray)) {
-                audioGroups = newGroupArray;
+                audioGroups = new List<UnknownAudioGroup>(newGroupArray);
                 changed = true;
             }
 
@@ -104,23 +104,6 @@ namespace Unknown.Manager.AudioManager {
         }
 
         /// <summary>
-        /// Returns all group names
-        /// </summary>
-        public List<string> GetGroupsName() {
-            List<string> names = new();
-
-            if(audioGroups == null)
-                return names;
-
-            foreach(UnknownAudioGroup group in audioGroups) {
-                if(group != null)
-                    names.Add(group.groupName);
-            }
-
-            return names;
-        }
-
-        /// <summary>
         /// Returns UnknownAudioGroup of that name
         /// </summary>
         /// <returns></returns>
@@ -131,6 +114,21 @@ namespace Unknown.Manager.AudioManager {
             }
 
             return null;
+        }
+
+        /// <summary>
+        /// Updates the missing groups in audio database
+        /// </summary>
+        public void UpdateMissingGroups(bool alsoUpdateGroups = false) {
+            for(int i = audioGroups.Count - 1; i >= 0; i--) {
+                if(audioGroups[i] is null) {
+                    audioGroups.RemoveAt(i);
+                    continue;
+                }
+
+                if(alsoUpdateGroups)
+                    audioGroups[i].UpdateMissing();
+            }
         }
 
         #region Static Methods
@@ -167,7 +165,7 @@ namespace Unknown.Manager.AudioManager {
         /// Returns if audio group is valid or not
         /// </summary>
         public static bool IsAudioGroupValid(string audioGroupName, out UnknownAudioGroup audioGroup) {
-            AudioDatabase audioDatabase = Resources.Load<AudioDatabase>(nameof(AudioDatabase));
+            AudioDatabase audioDatabase = GetDatabase();
 
             audioGroup = audioDatabase.GetGroup(audioGroupName);
 
@@ -175,6 +173,40 @@ namespace Unknown.Manager.AudioManager {
                 return false;
 
             return true;
+        }
+
+        /// <summary>
+        /// Returns all group names
+        /// </summary>
+        public static List<string> GetGroupsName() {
+            AudioDatabase audioDatabase = GetDatabase();
+
+            List<string> names = new();
+
+            if(audioDatabase.audioGroups == null)
+                return names;
+
+            foreach(UnknownAudioGroup group in audioDatabase.audioGroups) {
+                if(group != null)
+                    names.Add(group.groupName);
+            }
+
+            return names;
+        }
+
+        /// <summary>
+        /// Adds audio group to database
+        /// </summary>
+        public static void AddAudioGroup(UnknownAudioGroup audioGroup) {
+            AudioDatabase database = GetDatabase();
+            database.audioGroups.Add(audioGroup);
+        }
+
+        /// <summary>
+        /// returns main audio database which is being used
+        /// </summary>
+        public static AudioDatabase GetDatabase() {
+            return Resources.Load<AudioDatabase>(nameof(AudioDatabase));
         }
 
         #endregion

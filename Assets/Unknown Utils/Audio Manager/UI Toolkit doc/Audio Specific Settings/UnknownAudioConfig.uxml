@@ -1,9 +1,9 @@
 <ui:UXML xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" noNamespaceSchemaLocation="../../../../UIElementsSchema/UIElements.xsd" editor-extension-mode="True">
     <Style src="project://database/Assets/Unknown%20Utils/Audio%20Manager/USS/EditorUss.uss?fileID=7433441132597879392&amp;guid=8260b381bade7c3408a4340bf2b4ee9a&amp;type=3#EditorUss"/>
-    <Style src="project://database/Assets/Unknown%20Utils/Audio%20Manager/USS/Override%20Default%20Uss.uss?fileID=7433441132597879392&amp;guid=1aa52c0a64b604d44860249e7a32f809&amp;type=3#Override Default Uss"/>
-    <ui:VisualElement name="unknown-audio-config" style="flex-shrink: 0; justify-content: space-between;">
+    <Style src="project://database/Assets/Unknown%20Utils/Audio%20Manager/USS/Unknown%20Audio%20Config%20Override%20Default%20Uss.uss?fileID=7433441132597879392&amp;guid=1aa52c0a64b604d44860249e7a32f809&amp;type=3#Unknown Audio Config Override Default Uss"/>
+    <ui:VisualElement name="unknown-audio-config" style="flex-shrink: 0; justify-content: space-between; padding-bottom: 10px;">
         <ui:VisualElement style="flex-grow: 1; flex-direction: row; flex-shrink: 0; width: 100%; justify-content: space-between;">
-            <ui:TextField label="" placeholder-text="Audio Config Name" name="AudioConfigName" binding-path="audioID.id" tooltip="Audio name [Same as file name]" style="margin-bottom: 7px; margin-top: 7px; width: 50%;"/>
+            <ui:TextField label="" placeholder-text="Audio Config Name" name="AudioConfigName" binding-path="audioID.id" tooltip="Audio name [Same as file name]" is-delayed="true" style="margin-bottom: 7px; margin-top: 7px; width: 50%;"/>
             <ui:DropdownField label="" name="GroupName" tooltip="Group Name" binding-path="audioID.groupName" style="width: 45%; margin-top: 7px; margin-bottom: 7px; margin-left: 7px;"/>
         </ui:VisualElement>
         <ui:VisualElement name="clipslection-playaudio" style="flex-grow: 1; flex-direction: row; margin-bottom: 7px; justify-content: space-between;">
@@ -21,13 +21,13 @@
                         <ui:FloatField label="End Pos" value="1" data-source-path="" name="clipEndPos" tooltip="Ending pos of audio clip normalized." style="flex-grow: 1; margin-top: 0; margin-right: 0; margin-bottom: 0; margin-left: 6px; width: 45%;"/>
                     </ui:VisualElement>
                 </ui:VisualElement>
-                <ui:MinMaxSlider label="" value="0,1" low-limit="0" high-limit="1" name="trimSlider" style="margin-right: 0; margin-left: 0; margin-top: 0; margin-bottom: 0;"/>
-                <ui:VisualElement style="flex-grow: 1; flex-shrink: 0;">
-                    <ui:Image name="audioImage"/>
-                    <ui:VisualElement enabled="true" style="flex-grow: 1; flex-shrink: 0; opacity: 0.45; position: absolute; top: 0; right: 0; bottom: 0; left: 0;">
-                        <ui:Image name="startPosImage" picking-mode="Ignore" style="background-color: rgb(130, 130, 130); flex-shrink: 0; flex-grow: 1; position: absolute; top: 0; right: 0; bottom: 0; left: 0;"/>
+                <ui:VisualElement style="flex-grow: 1; flex-shrink: 0; margin-top: 10px; border-top-width: 2px; border-right-width: 2px; border-bottom-width: 2px; border-left-width: 2px; border-left-color: rgb(0, 0, 0); border-right-color: rgb(0, 0, 0); border-top-color: rgb(0, 0, 0); border-bottom-color: rgb(0, 0, 0); border-top-left-radius: 5px; border-top-right-radius: 5px; border-bottom-right-radius: 5px; border-bottom-left-radius: 5px;">
+                    <ui:Image name="audioImage" style="flex-shrink: 0; align-self: center; width: 97%;"/>
+                    <ui:VisualElement enabled="true" name="VisualElement" style="flex-grow: 1; flex-shrink: 0; opacity: 0.45; position: absolute; top: 0; right: 0; bottom: 0; left: 0;">
+                        <ui:Image name="startPosImage" picking-mode="Ignore" style="background-color: rgb(130, 130, 130); position: absolute; top: 0; right: 0; bottom: 0; left: 0;"/>
                         <ui:Image name="endPosImage" picking-mode="Ignore" style="background-color: rgb(130, 130, 130); flex-shrink: 0; flex-grow: 1; position: absolute; top: 0; right: 0; bottom: 0; left: 0;"/>
                     </ui:VisualElement>
+                    <ui:MinMaxSlider label="" value="0,1" low-limit="0" high-limit="1" name="trimSlider" style="margin-right: 0; margin-left: 0; margin-top: 0; margin-bottom: 0; position: absolute; top: 0; right: 0; bottom: 0; left: 0;"/>
                 </ui:VisualElement>
             </ui:Tab>
             <ui:Tab label="Overall Settings" name="GlobalSettings" tooltip="Overall settings for this audio config" style="flex-grow: 1; flex-direction: column; flex-shrink: 0; width: 100%; margin-top: 10px; padding-top: 0; padding-right: 7px; padding-bottom: 7px; padding-left: 7px;">
@@ -39,7 +39,7 @@
                         <ui:MinMaxSlider label="" value="0.9,1" low-limit="0" high-limit="1" name="" tooltip="Master volume range for this audio config." binding-path="masterVolume" style="flex-grow: 1; display: flex;"/>
                         <ui:FloatField label="" value="1" binding-path="masterVolume.y" style="width: 40px; margin-left: 7px;"/>
                     </ui:VisualElement>
-                    <uie:ToolbarToggle label="Rnd" name="volume-rnd-toggle" value="false" text="" data-source="" data-source-type="Unknown.Manager.AudioManager.UnknownAudioConfig, Assembly-CSharp" data-source-path="" class="toolbar-toggle" style="padding-top: 0; padding-right: 0; padding-bottom: 0; padding-left: 0; margin-top: 0; margin-right: 4px; margin-bottom: 0; margin-left: 10px; width: 50px; border-top-left-radius: 3px; border-top-right-radius: 3px; border-bottom-right-radius: 3px; border-bottom-left-radius: 3px;"/>
+                    <uie:ToolbarToggle label="Rnd" name="volume-rnd-toggle" class="toolbar-toggle" style="padding-top: 0; padding-right: 0; padding-bottom: 0; padding-left: 0; margin-top: 0; margin-right: 4px; margin-bottom: 0; margin-left: 10px; width: 50px; border-top-left-radius: 3px; border-top-right-radius: 3px; border-bottom-right-radius: 3px; border-bottom-left-radius: 3px;"/>
                 </ui:VisualElement>
                 <ui:VisualElement name="pitch-volume-visual" style="flex-grow: 1; flex-direction: row; margin-bottom: 3px; padding-bottom: 3px;">
                     <ui:Label text="Pitch" style="width: 100px;"/>
@@ -49,10 +49,11 @@
                         <ui:MinMaxSlider label="" value="0.9,1" low-limit="-3" high-limit="3" name="" tooltip="Master volume range for this audio config." binding-path="pitch" style="flex-grow: 1; display: flex;"/>
                         <ui:FloatField label="" value="1" binding-path="pitch.y" style="width: 40px; margin-left: 7px;"/>
                     </ui:VisualElement>
-                    <uie:ToolbarToggle label="Rnd" name="pitch-rnd-toggle" value="false" text="" data-source="" data-source-type="Unknown.Manager.AudioManager.UnknownAudioConfig, Assembly-CSharp" data-source-path="" class="toolbar-toggle" style="padding-top: 0; padding-right: 0; padding-bottom: 0; padding-left: 0; margin-top: 0; margin-right: 4px; margin-bottom: 0; margin-left: 10px; width: 50px; border-top-left-radius: 3px; border-top-right-radius: 3px; border-bottom-right-radius: 3px; border-bottom-left-radius: 3px;"/>
+                    <uie:ToolbarToggle label="Rnd" name="pitch-rnd-toggle" class="toolbar-toggle" style="padding-top: 0; padding-right: 0; padding-bottom: 0; padding-left: 0; margin-top: 0; margin-right: 4px; margin-bottom: 0; margin-left: 10px; width: 50px; border-top-left-radius: 3px; border-top-right-radius: 3px; border-bottom-right-radius: 3px; border-bottom-left-radius: 3px;"/>
                 </ui:VisualElement>
                 <ui:Toggle label="Is Loop" tooltip="To play audio on loop" name="IsAudioLoop" binding-path="isLoop"/>
                 <ui:Toggle label="Loop Same Audio" tooltip="Enable if same audio is being played" name="LoopSameAudio" binding-path="loopSameAudio" style="margin-left: 24px;"/>
+                <ui:Slider label="Audio Priority" value="128" high-value="256" show-input-field="true" binding-path="audioPriority" tooltip="Sets audio priority in audio source"/>
                 <ui:VisualElement style="flex-grow: 1; flex-direction: row; justify-content: space-evenly;">
                     <uie:ObjectField label="3D Settings" name="3DSettingsField" binding-path="audio3dSettings" type="Unknown.Manager.AudioManager.Audio3DSettings, Assembly-CSharp" allow-scene-objects="false" style="flex-grow: 1; flex-shrink: 1;"/>
                     <ui:Button text="New" name="New3DSettingsButton" style="flex-grow: 1;"/>

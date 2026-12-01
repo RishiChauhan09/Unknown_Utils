@@ -203,6 +203,12 @@ namespace Unknown.Manager.AudioManager {
             return this;
         }
 
+        /// <inheritdoc/>
+        public override AudioPlayer SetPriority(int priority) {
+            audioSource.priority = priority;
+            return this;
+        }
+
         #endregion
 
         #region event methods 

@@ -165,6 +165,11 @@ namespace Unknown.Manager.AudioManager {
 
             playTestingAudioButton.clicked += PlayAudio;
 
+            // image slider events
+            trimSlider.RegisterCallback<GeometryChangedEvent>(_ => UpdateStartEndPosImage());
+            trimSlider.Q<VisualElement>("unity-dragger")?.RegisterCallback<GeometryChangedEvent>(_ => UpdateStartEndPosImage());
+            clipImage.RegisterCallback<GeometryChangedEvent>(_ => UpdateStartEndPosImage());
+
             RefreshFields();
 
             return root;
@@ -226,19 +231,19 @@ namespace Unknown.Manager.AudioManager {
                 currentClip.FindPropertyRelative(UnknownAudioClip.NameOf.EndPosition).floatValue = evt.newValue.y;
                 currentClip.serializedObject.ApplyModifiedProperties();
 
-                UpdateStartEndPosImage(currentClip);
+                UpdateStartEndPosImage();
             });
 
             startPosField.RegisterValueChangedCallback(evt => {
                 if(currentClip == null) return;
                 trimSlider.SetValueWithoutNotify(new Vector2(startPosField.value, endPosField.value));
-                UpdateStartEndPosImage(currentClip);
+                UpdateStartEndPosImage();
             });
 
             endPosField.RegisterValueChangedCallback(evt => {
                 if(currentClip == null) return;
                 trimSlider.SetValueWithoutNotify(new Vector2(startPosField.value, endPosField.value));
-                UpdateStartEndPosImage(currentClip);
+                UpdateStartEndPosImage();
             });
 
             startPosField.RegisterValueChangedCallback(evt => {
@@ -302,19 +307,49 @@ namespace Unknown.Manager.AudioManager {
             }
         }
 
-        private void UpdateStartEndPosImage(SerializedProperty selectedClip) {
-            float startPos = selectedClip.FindPropertyRelative(UnknownAudioClip.NameOf.StartPosition).floatValue;
+        private void UpdateStartEndPosImage() {
+            VisualElement dragger = trimSlider.Q<VisualElement>("unity-dragger");
+            VisualElement container = startPosImage.parent;
+            float containerWidth = container.layout.width;
 
-            float endPos = selectedClip.FindPropertyRelative(UnknownAudioClip.NameOf.EndPosition).floatValue;
+            startPosImage.style.position = Position.Absolute;
+            endPosImage.style.position = Position.Absolute;
+            startPosImage.style.top = 0;
+            startPosImage.style.bottom = 0;
+            endPosImage.style.top = 0;
+            endPosImage.style.bottom = 0;
+            startPosImage.style.left = 0;
+            startPosImage.style.right = StyleKeyword.Auto;
+            endPosImage.style.right = 0;
+            endPosImage.style.left = StyleKeyword.Auto;
 
-            startPosImage.style.right = Length.Percent(100f - (startPos * 100f));
-            endPosImage.style.left = Length.Percent(endPos * 100f);
+            // No clip selected: hide both masks
+            if(currentClip == null) {
+                startPosImage.style.width = 0;
+                endPosImage.style.width = 0;
+                return;
+            }
+
+            float startPos = currentClip.FindPropertyRelative(UnknownAudioClip.NameOf.StartPosition).floatValue;
+            float endPos = currentClip.FindPropertyRelative(UnknownAudioClip.NameOf.EndPosition).floatValue;
+
+            // Layout not ready: fall back to percentages (corrected by the geometry callback)
+            if(dragger == null || float.IsNaN(containerWidth) || containerWidth <= 0f
+               || float.IsNaN(dragger.worldBound.x) || dragger.worldBound.width <= 0f) {
+                startPosImage.style.width = Length.Percent(startPos * 100f);
+                endPosImage.style.width = Length.Percent((1f - endPos) * 100f);
+                return;
+            }
+
+            Rect r = container.WorldToLocal(dragger.worldBound);
+            startPosImage.style.width = Mathf.Clamp(r.xMin, 0f, containerWidth);
+            endPosImage.style.width = Mathf.Clamp(containerWidth - r.xMax, 0f, containerWidth);
         }
 
         private void UpdateGroupDropDown() {
             AudioDatabase database = Resources.Load(nameof(AudioDatabase)) as AudioDatabase;
 
-            List<string> groupsName = database.GetGroupsName();
+            List<string> groupsName = AudioDatabase.GetGroupsName();
             groupNameFieldDD.choices = groupsName;
 
             SerializedProperty groupNameProperty = serializedObject.FindProperty(UnknownAudioConfig.NameOf.AudioGroupName);
@@ -328,6 +363,10 @@ namespace Unknown.Manager.AudioManager {
 
             groupNameFieldDD.RegisterValueChangedCallback((evt) => {
                 UnknownAudioGroup group = database.GetGroup(currentGroupID);
+
+                // returning if the group name is same
+                if(audioConfig.GetAudioID().groupName == group.groupName)
+                    return;
 
                 if(group != null)
                     group.RemoveConfig(audioConfig.GetAudioID().id);

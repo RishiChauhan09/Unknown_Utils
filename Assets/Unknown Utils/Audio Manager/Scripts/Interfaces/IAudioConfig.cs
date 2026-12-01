@@ -1,3 +1,5 @@
+using NUnit.Framework;
+using System.Collections.Generic;
 using UnityEngine;
 
 namespace Unknown.Manager.AudioManager {
@@ -18,6 +20,12 @@ namespace Unknown.Manager.AudioManager {
         /// Returns master volume of this audio config
         /// </summary>
         public float GetMasterVolume();
+
+        /// <summary>
+        /// Returns the priority of this audio config for audio source
+        /// </summary>
+        /// <returns></returns>
+        public int GetPriority();
 
         /// <summary>
         /// Returns pitch of this audio config
@@ -47,7 +55,7 @@ namespace Unknown.Manager.AudioManager {
         /// <summary>
         /// Returns IAudioClip
         /// </summary>
-        public IAudioClip[] GetAudioClips();
+        public List<IAudioClip> GetAudioClips();
 
         /// <summary>
         /// Returns Audio3DSettings

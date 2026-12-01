@@ -27,9 +27,8 @@
 .toolbar-toggle-1 {
 }
 
-#unknown-audio-config > #main-tabview > #ClipsSettings > VisualElement > #trimSlider > .unity-min-max-slider__input > #unity-dragger {
-}
 
-#unknown-audio-config > #main-tabview > #ClipsSettings > VisualElement > #trimSlider > .unity-min-max-slider__input > #unity-tracker {
-    display: none;
-}
+
+
+
+

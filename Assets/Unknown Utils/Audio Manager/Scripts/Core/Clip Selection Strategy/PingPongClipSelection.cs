@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using UnityEngine;
 
 namespace Unknown.Manager.AudioManager {
@@ -7,16 +8,16 @@ namespace Unknown.Manager.AudioManager {
         private bool sequenceForward;
         private int currentIndex;
 
-        public IAudioClip PickAudio(IAudioClip[] audioClips, out int index) {
+        public IAudioClip PickAudio(List<IAudioClip> audioClips, out int index) {
             index = -1;
-            if(audioClips.Length == 0)
+            if(audioClips.Count == 0)
                 return null;
 
             index = currentIndex;
             IAudioClip audioClip = audioClips[index];
 
             if(sequenceForward) {
-                if(currentIndex >= audioClips.Length - 1) {
+                if(currentIndex >= audioClips.Count - 1) {
                     sequenceForward = false;
                     currentIndex--;
                 } else {
