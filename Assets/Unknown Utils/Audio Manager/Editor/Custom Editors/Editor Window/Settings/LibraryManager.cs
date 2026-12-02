@@ -1,8 +1,4 @@
-using System.Collections.Generic;
-using System.IO;
-using System.Linq;
 using UnityEditor;
-using UnityEditor.UIElements;
 using UnityEngine;
 using UnityEngine.UIElements;
 
@@ -113,6 +109,10 @@ namespace Unknown.Manager.AudioManager {
             refreshLibraryButton.clicked += () => {
                 audioGroupVisualElement.style.display = DisplayStyle.Flex;
                 audioConfigVisualElement.style.display = DisplayStyle.None;
+
+                foreach(UnknownAudioGroup audioGroup in AudioDatabase.GetDatabase().audioGroups) {
+                    audioGroup.ResetAudioConfigChangeEvent();
+                }
 
                 SetupAudioGroupListView();
             };

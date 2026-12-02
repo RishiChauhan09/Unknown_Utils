@@ -362,16 +362,18 @@ namespace Unknown.Manager.AudioManager {
             }
 
             groupNameFieldDD.RegisterValueChangedCallback((evt) => {
-                UnknownAudioGroup group = database.GetGroup(currentGroupID);
+                string oldGroupName = currentGroupID;
+                string newGroupName = evt.newValue;
 
-                // returning if the group name is same
-                if(audioConfig.GetAudioID().groupName == group.groupName)
+                // Returning if group name is same
+                if(oldGroupName == newGroupName)
                     return;
 
-                if(group != null)
-                    group.RemoveConfig(audioConfig.GetAudioID().id);
+                UnknownAudioGroup oldGroup = database.GetGroup(oldGroupName);
 
-                string newGroupName = evt.newValue;
+                if(oldGroup != null)
+                    oldGroup.RemoveConfig(audioConfig.GetAudioID().id);
+
                 UnknownAudioGroup newGroup = database.GetGroup(newGroupName);
 
                 if(newGroup != null)

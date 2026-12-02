@@ -14,6 +14,5 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Unknown.Manager.AudioManager.UnknownAudioGroup
   groupName: Testing
   audioConfigs:
-  - {fileID: 11400000, guid: 289f81f05e081bb43a0fbceb3b0e2e12, type: 2}
-  - {fileID: 11400000, guid: 28b3f84e5c88f0346b517ab1393ab00e, type: 2}
   - {fileID: 11400000, guid: 214d2bb9b263dba4c9e20ae723698c83, type: 2}
+  - {fileID: 11400000, guid: 28b3f84e5c88f0346b517ab1393ab00e, type: 2}

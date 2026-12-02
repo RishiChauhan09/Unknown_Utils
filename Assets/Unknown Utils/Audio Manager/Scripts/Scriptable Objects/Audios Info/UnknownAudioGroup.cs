@@ -1,5 +1,7 @@
 using System.Collections.Generic;
 using UnityEngine;
+using System;
+
 
 #if UNITY_EDITOR
 using UnityEditor;
@@ -13,6 +15,11 @@ namespace Unknown.Manager.AudioManager {
         public string groupName;
 
         public List<UnknownAudioConfig> audioConfigs = new();
+
+        /// <summary>
+        /// This is editor only!!!
+        /// </summary>
+        public event Action OnAudioConfigsUpdate;
 
         private void OnEnable() {
             UpdateGroupName();
@@ -68,9 +75,16 @@ namespace Unknown.Manager.AudioManager {
             for(int i = 0; i < audioConfigs.Count; i++) {
                 if(audioConfigs[i].GetAudioID().id == configName) {
                     audioConfigs.RemoveAt(i);
+                    OnAudioConfigsUpdate?.Invoke();
                     return;
                 }
             }
+        }
+
+        public void RemoveConfig(int index) {
+            audioConfigs.RemoveAt(index);
+
+            OnAudioConfigsUpdate?.Invoke();
         }
 
         /// <summary>
@@ -81,6 +95,9 @@ namespace Unknown.Manager.AudioManager {
                 return;
 
             audioConfigs.Add(config);
+
+            OnAudioConfigsUpdate?.Invoke();
+
             CheckDuplicate();
         }
 
@@ -118,6 +135,13 @@ namespace Unknown.Manager.AudioManager {
             }
 
             return false;
+        }
+
+        /// <summary>
+        /// Resets audio config change event and sets it to null
+        /// </summary>
+        public void ResetAudioConfigChangeEvent() {
+            OnAudioConfigsUpdate = null;
         }
 
 

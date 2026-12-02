@@ -18,7 +18,10 @@ namespace Unknown.Manager.AudioManager {
 
             currentAudioGroup = audioGroup;
 
-            var configs = currentAudioGroup.audioConfigs;
+            if(currentAudioGroup != null)
+                currentAudioGroup.OnAudioConfigsUpdate -= UpdateAudioConfigListWithCurrentGroup;
+
+            currentAudioGroup.OnAudioConfigsUpdate += UpdateAudioConfigListWithCurrentGroup;
 
             audioConfigListView.itemsSource = null;
             audioConfigListView.bindItem = null;
@@ -96,6 +99,11 @@ namespace Unknown.Manager.AudioManager {
                 audioConfigVisualElement.style.display = DisplayStyle.None;
                 audioGroupVisualElement.style.display = DisplayStyle.Flex;
 
+                if(currentAudioGroup != null)
+                    currentAudioGroup.OnAudioConfigsUpdate -= UpdateAudioConfigListWithCurrentGroup;
+
+                currentAudioGroup = null;
+
                 UpdateGroupListView();
             };
         }
@@ -154,7 +162,7 @@ namespace Unknown.Manager.AudioManager {
             AssetDatabase.CreateAsset(config, assetPath);
 
             Undo.RecordObject(group, "Add Audio Config");
-            group.audioConfigs.Add(config);
+            group.AddConfig(config);
             EditorUtility.SetDirty(group);
             EditorUtility.SetDirty(config);
             AssetDatabase.SaveAssets();
@@ -203,7 +211,7 @@ namespace Unknown.Manager.AudioManager {
                         pathsToDelete.Add(path);
                 }
 
-                group.audioConfigs.RemoveAt(index);
+                group.RemoveConfig(index);
             }
 
             EditorUtility.SetDirty(group);
@@ -273,6 +281,14 @@ namespace Unknown.Manager.AudioManager {
             }
 
             return name;
+        }
+
+        #endregion
+
+        #region event methods 
+
+        private void UpdateAudioConfigListWithCurrentGroup() {
+            UpdateAudioConfigListView(currentAudioGroup);
         }
 
         #endregion
