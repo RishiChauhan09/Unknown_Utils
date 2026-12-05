@@ -21,7 +21,12 @@ namespace Unknown.Manager.AudioManager {
             if(currentAudioGroup != null)
                 currentAudioGroup.OnAudioConfigsUpdate -= UpdateAudioConfigListWithCurrentGroup;
 
+            if(currentAudioGroup == null)
+                return;
+
             currentAudioGroup.OnAudioConfigsUpdate += UpdateAudioConfigListWithCurrentGroup;
+
+            audioConfigsHeaderLabel.text = $"Audio Configs ({currentAudioGroup.audioConfigs.Count})";
 
             audioConfigListView.itemsSource = null;
             audioConfigListView.bindItem = null;
@@ -29,43 +34,7 @@ namespace Unknown.Manager.AudioManager {
 
             audioConfigListView.makeItem = () => new VisualElement();
 
-            audioConfigListView.bindItem = (element, index) => {
-                if(index < 0 || index >= audioGroup.audioConfigs.Count)
-                    return;
-
-                element.Clear();
-
-                // Destroy previous editor
-                if(element.userData is Editor oldEditor) {
-                    Object.DestroyImmediate(oldEditor);
-                    element.userData = null;
-                }
-
-                UnknownAudioConfig config = audioGroup.audioConfigs[index];
-
-                // Create editor for the current config
-                Editor editor = Editor.CreateEditor(config);
-
-                //Debug.Log($"Index: {index} | Config: {config.name} | Editor Target: {editor.target.name}");
-
-                var foldout = new Foldout {
-                    text = config.GetAudioID().id,
-                    name = config.GetAudioID().id,
-                    value = false
-                };
-
-                var inspector = new InspectorElement(editor);
-
-                inspector.TrackSerializedObjectValue(editor.serializedObject, so => {
-                    foldout.text = config.GetAudioID().id;
-                    ChangeAssetName(config, config.GetAudioID().id);
-                });
-
-                foldout.Add(inspector);
-                element.Add(foldout);
-
-                element.userData = editor;
-            };
+            audioConfigListView.bindItem = (element, index) => BindAudioConfigItem_ListView(element, index, audioGroup);
 
             audioConfigListView.makeItem = () => new Label();
 
@@ -91,6 +60,13 @@ namespace Unknown.Manager.AudioManager {
 
             audioConfigListView.itemsSource = audioGroup.audioConfigs;
 
+            UpdateConfigEmptyElement();
+        }
+
+        private void UpdateConfigEmptyElement() {
+            bool isEmpty = audioConfigListView.itemsSource.Count == 0;
+            emptyAudioConfigListElement.style.display = isEmpty ? DisplayStyle.Flex : DisplayStyle.None;
+            audioConfigListView.style.display = isEmpty ? DisplayStyle.None : DisplayStyle.Flex;
         }
 
         #region config events 
@@ -156,6 +132,8 @@ namespace Unknown.Manager.AudioManager {
 
             audioConfigListView.Rebuild();
 
+            UpdateConfigEmptyElement();
+
             return config;
         }
 
@@ -210,6 +188,8 @@ namespace Unknown.Manager.AudioManager {
                 AssetDatabase.DeleteAsset(path);
 
             AssetDatabase.SaveAssets();
+
+            UpdateConfigEmptyElement();
         }
 
         private static bool IsInsideInspector(EventBase evt) =>
@@ -274,10 +254,224 @@ namespace Unknown.Manager.AudioManager {
 
         private void UpdateAudioConfigListWithCurrentGroup() {
             UpdateAudioConfigListView(currentAudioGroup);
+            SetupAudioGroupListView();
         }
 
         #endregion
 
+        #region list creation methods 
+
+        private void BindAudioConfigItem_ListView(VisualElement element, int index, UnknownAudioGroup audioGroup) {
+            if(index < 0 || index >= audioGroup.audioConfigs.Count)
+                return;
+
+            element.Clear();
+
+            // Destroy previous editor
+            if(element.userData is Editor oldEditor) {
+                Object.DestroyImmediate(oldEditor);
+                element.userData = null;
+            }
+
+            UnknownAudioConfig config = audioGroup.audioConfigs[index];
+
+            // Create editor for the current config
+            Editor editor = Editor.CreateEditor(config);
+
+            Foldout foldout = new Foldout {
+                text = config.GetAudioID().id,
+                name = config.GetAudioID().id,
+                value = false
+            };
+
+            // disabling checkmark
+            VisualElement checkMark = foldout.Q<VisualElement>(className: Foldout.checkmarkUssClassName);
+            if(checkMark != null) {
+                checkMark.style.display = DisplayStyle.None;
+            }
+
+            // label padding
+            VisualElement foldoutLabel = foldout.Q<VisualElement>(className: Foldout.textUssClassName);
+            if(foldoutLabel != null) {
+                foldoutLabel.style.display = DisplayStyle.None;
+            }
+
+            // header settings
+            Toggle header = foldout.Q<Toggle>();
+
+            // setting all to display none
+            foreach(VisualElement child in header.Children()) {
+                child.style.display = DisplayStyle.None;
+            }
+
+            Image audioIcon = new Image();
+            audioIcon.sprite = audioIconSprite;
+            audioIcon.style.width = 30;
+            audioIcon.style.height = 16;
+            audioIcon.tintColor = new Color32(105, 125, 177, 255);
+
+            header.Add(audioIcon);
+
+            // custom name label
+            Label foldoutCustomLabel = new Label(config.GetAudioID().id);
+            header.Add(foldoutCustomLabel);
+
+            ToolbarSpacer spacer = new ToolbarSpacer();
+            spacer.style.flexGrow = 1;
+
+            header.Add(spacer);
+
+            // play button
+            UnknownAudioConfigEditor audioConfigEditor = editor as UnknownAudioConfigEditor;
+            Button playButton = new Button();
+            playButton.text = "▶";
+            playButton.style.width = 40;
+            AudioPickerStyle.SetPadding(playButton, 0, 6);
+            playButton.clicked += () => {
+                if(config.GetAudioClips().Count == 0) {
+                    ShowNotification(
+                        new GUIContent("Make sure there is single audio clip assigned!"),
+                        .75f
+                    );
+                    return;
+                }
+
+                audioConfigEditor.PlayAudioFromExternal(playButton);
+            };
+
+            header.Add(playButton);
+
+            // header more style
+            header.style.height = 25;
+            header.style.alignItems = Align.Center;
+            AudioPickerStyle.SetPadding(header, 2, 2);
+
+            // ======================================================== 
+            // drag and drop 
+            // ========================================================
+
+            Vector2 downPos = default;
+            bool pressed = false;
+
+            header.RegisterCallback<PointerDownEvent>(e => {
+                // ignore presses that start on the play button
+                if(e.button != 0 || (e.target as VisualElement)?.GetFirstAncestorOfType<Button>() != null || e.target is Button)
+                    return;
+
+                pressed = true;
+                downPos = e.position;
+            }, TrickleDown.TrickleDown);
+
+            header.RegisterCallback<PointerMoveEvent>(e => {
+                if(!pressed || (e.pressedButtons & 1) == 0)
+                    return;
+
+                if(((Vector2)e.position - downPos).sqrMagnitude < 36f)
+                    return;
+
+                pressed = false;
+                header.ReleasePointer(e.pointerId);
+
+                DragAndDrop.PrepareStartDrag();
+                DragAndDrop.SetGenericData("AudioConfig", config);
+                DragAndDrop.SetGenericData("SourceGroup", audioGroup);
+                DragAndDrop.StartDrag(string.Empty);
+
+                BeginConfigDragVisual(element, config.GetAudioID().id, e.position);
+            });
+
+            header.RegisterCallback<PointerUpEvent>(_ => pressed = false);
+
+            // ========================================================
+            // ending drag 
+            // ========================================================
+
+            // inspector settings
+            var inspector = new InspectorElement(editor);
+
+            inspector.TrackSerializedObjectValue(editor.serializedObject, so => {
+                foldout.text = config.GetAudioID().id;
+                ChangeAssetName(config, config.GetAudioID().id);
+            });
+
+            foldout.Add(inspector);
+            element.Add(foldout);
+
+            element.userData = editor;
+
+        }
+
+        #endregion
+
+        #region Ghost Drag & Drop
+
+        private VisualElement dragGhost;
+        private VisualElement dragSourceRow;
+
+        private void BeginConfigDragVisual(VisualElement sourceRow, string configName, Vector2 panelPos) {
+            EndConfigDragVisual();
+
+            dragSourceRow = sourceRow;
+            sourceRow.style.opacity = 0.35f;
+
+            dragGhost = new VisualElement();
+            dragGhost.pickingMode = PickingMode.Ignore;
+            dragGhost.style.position = Position.Absolute;
+            dragGhost.style.flexDirection = FlexDirection.Row;
+            dragGhost.style.alignItems = Align.Center;
+            dragGhost.style.width = 220;
+            dragGhost.style.height = 26;
+            dragGhost.style.opacity = 0.6f;
+            dragGhost.style.backgroundColor = new StyleColor(new Color32(70, 90, 140, 255));
+            AudioPickerStyle.SetRadius(dragGhost, 4f);
+            AudioPickerStyle.SetPadding(dragGhost, 2, 6);
+
+            var icon = new Image {
+                sprite = audioIconSprite,
+                tintColor = new Color32(200, 210, 240, 255),
+                pickingMode = PickingMode.Ignore
+            };
+            icon.style.width = 24;
+            icon.style.height = 16;
+
+            var label = new Label(configName) { pickingMode = PickingMode.Ignore };
+
+            dragGhost.Add(icon);
+            dragGhost.Add(label);
+            rootVisualElement.Add(dragGhost);
+
+            MoveDragGhost(panelPos);
+
+            rootVisualElement.RegisterCallback<DragUpdatedEvent>(OnGhostDragUpdated, TrickleDown.TrickleDown);
+            rootVisualElement.RegisterCallback<DragExitedEvent>(OnGhostDragExited, TrickleDown.TrickleDown);
+        }
+
+        private void OnGhostDragUpdated(DragUpdatedEvent evt) => MoveDragGhost(evt.mousePosition);
+        private void OnGhostDragExited(DragExitedEvent evt) => EndConfigDragVisual();
+
+        private void MoveDragGhost(Vector2 panelPos) {
+            if(dragGhost == null)
+                return;
+
+            Vector2 local = rootVisualElement.WorldToLocal(panelPos);
+            dragGhost.style.left = local.x + 12;
+            dragGhost.style.top = local.y + 12;
+        }
+
+        private void EndConfigDragVisual() {
+            rootVisualElement.UnregisterCallback<DragUpdatedEvent>(OnGhostDragUpdated, TrickleDown.TrickleDown);
+            rootVisualElement.UnregisterCallback<DragExitedEvent>(OnGhostDragExited, TrickleDown.TrickleDown);
+
+            dragGhost?.RemoveFromHierarchy();
+            dragGhost = null;
+
+            if(dragSourceRow != null) {
+                dragSourceRow.style.opacity = 1f;
+                dragSourceRow = null;
+            }
+        }
+
+        #endregion
 
     }
 

@@ -7,7 +7,12 @@ namespace Unknown.Manager.AudioManager {
 
     public partial class LibraryManager : EditorWindow {
 
+        [Header("Main References")]
         public VisualTreeAsset mainUxml;
+
+        [Header("Icon References")]
+        [SerializeField] private Sprite audioIconSprite;
+        [SerializeField] private Sprite folderIconSprite;
 
         #region elements and their names
 
@@ -18,6 +23,8 @@ namespace Unknown.Manager.AudioManager {
         private Button refreshLibraryButton;
 
         // ===== Audio Group Related =====
+        private const string AUDIO_GROUPS_HEADING_LABEL = "AudioGroupsLabel";
+        private Label audioGroupsHeadingLabel;
         private const string GROUP_ADD_BUTTON = "AddAudioGroupButton";
         private Button groupAddButton;
         private const string GROUP_REMOVE_BUTTON = "RemoveAudioGroupButton";
@@ -26,6 +33,8 @@ namespace Unknown.Manager.AudioManager {
         private TextField audioGroupNameTextField;
         private const string GROUP_LIST_VIEW = "GroupListView";
         private ListView audioGroupsListView;
+        private const string EMPTY_AUDIO_GROUP_ELEMENT = "EmptyAudioGroupListElement";
+        private VisualElement emptyAudioGroupListElement;
 
         // ===== Search Things =====
         private const string AUDIO_CONFIG_SEARCH_BAR = "AudioConfigSearchBar";
@@ -33,12 +42,16 @@ namespace Unknown.Manager.AudioManager {
 
 
         // ===== Audio Config Related =====
+        private const string AUDIO_CONFIGS_HEADER_LABEL = "AudioConfigsLabel";
+        private Label audioConfigsHeaderLabel;
         private const string CONFIG_ADD_BUTTON = "AddAudioConfigButton";
         private Button configAddButton;
         private const string CONFIG_REMOVE_BUTTON = "RemoveAudioConfigButton";
         private Button configRemoveButton;
         private const string AUDIO_CONFIG_LIST_VIEW = "AudioConfigList";
         private ListView audioConfigListView;
+        private const string EMPTY_AUDIO_CONFIG_ELEMENT = "EmptyAudioConfigListElement";
+        private VisualElement emptyAudioConfigListElement;
 
 
         // =================== Overall Settings ===================
@@ -88,18 +101,22 @@ namespace Unknown.Manager.AudioManager {
             refreshLibraryButton = root.Q<Button>(REFRESH_LIBRARY_BUTTON);
 
             // audio group
+            audioGroupsHeadingLabel = root.Q<Label>(AUDIO_GROUPS_HEADING_LABEL);
             audioGroupsListView = root.Q<ListView>(GROUP_LIST_VIEW);
             groupAddButton = root.Q<Button>(GROUP_ADD_BUTTON);
-            groupRemoveButton = root.Q<Button>(GROUP_REMOVE_BUTTON);  
+            groupRemoveButton = root.Q<Button>(GROUP_REMOVE_BUTTON);
+            emptyAudioGroupListElement = root.Q<VisualElement>(EMPTY_AUDIO_GROUP_ELEMENT);
 
             // search things
             audioConfigSearchBar = root.Q<ToolbarSearchField>(AUDIO_CONFIG_SEARCH_BAR);
 
             // audio config
+            audioConfigsHeaderLabel = root.Q<Label>(AUDIO_CONFIGS_HEADER_LABEL);
             configAddButton = root.Q<Button>(CONFIG_ADD_BUTTON);
             configRemoveButton = root.Q<Button>(CONFIG_REMOVE_BUTTON);
             audioGroupNameTextField = root.Q<TextField>(AUDIO_GROUP_TEXT_FIELD);
             audioConfigListView = root.Q<ListView>(AUDIO_CONFIG_LIST_VIEW);
+            emptyAudioConfigListElement = root.Q<VisualElement>(EMPTY_AUDIO_CONFIG_ELEMENT);
 
             // overall settings
             selectFolderButton = root.Q<Button>(SELECT_FOLDER_BUTTON);

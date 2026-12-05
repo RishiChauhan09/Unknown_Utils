@@ -25,23 +25,20 @@
     background-color: rgb(38, 38, 38);
 }
 
-.unity-scroll-view--vertical > VisualElement > #AudioConfigSearchBar > #unity-search {
-    width: 14px;
-    height: 14px;
+#MainTabView > #unity-tab-view__content-container {
+    flex-grow: 1;
+    flex-shrink: 0;
 }
 
-.unity-scroll-view--vertical > VisualElement > #AudioConfigSearchBar > .unity-search-field-base__text-field {
-    margin-left: 4px;
-    height: 100%;
-    align-items: center;
+#MainTabView > #GroupSettings > #unity-tab__content-container {
+    flex-grow: 1;
+    flex-shrink: 0;
 }
 
-.unity-scroll-view--vertical > VisualElement > #AudioConfigSearchBar > .unity-search-field-base__text-field > #unity-text-input {
-    font-size: 14px;
-    height: 100%;
-}
 
-.unity-scroll-view--vertical > VisualElement > #AudioConfigSearchBar > #unity-cancel {
-    width: 18px;
-    height: 18px;
-}
+
+
+
+
+
+

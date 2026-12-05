@@ -134,6 +134,17 @@ namespace Unknown.Manager.AudioManager {
 
         // Updates the Audio Config details
         private void UpdateAudioDetails() {
+            // checking for pitch
+            if((randomFlags & RandomFlags.Pitch) != 0) {
+                if(pitch.x == 0 && pitch.y == 0) {
+                    pitch.y = 1;
+                }
+            } else {
+                if(pitch.y == 0) {
+                    pitch.y = 1;
+                }
+            }
+
             if(audioClips == null || audioClips.Count == 0)
                 return;
 

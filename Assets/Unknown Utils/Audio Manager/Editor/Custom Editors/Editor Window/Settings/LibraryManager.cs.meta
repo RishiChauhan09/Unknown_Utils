@@ -6,6 +6,8 @@ MonoImporter:
   defaultReferences:
   - m_ViewDataDictionary: {instanceID: 0}
   - mainUxml: {fileID: 9197481963319205126, guid: c3262cd85334c5043a9f4d205c787d2f, type: 3}
+  - audioIconSprite: {fileID: 21300000, guid: 1085936b2befe744bb9fae741202cde1, type: 3}
+  - folderIconSprite: {fileID: 21300000, guid: 348b89185dff178459715daee14c994c, type: 3}
   executionOrder: 0
   icon: {instanceID: 0}
   userData: 

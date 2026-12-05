@@ -1,6 +1,7 @@
 <ui:UXML xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" noNamespaceSchemaLocation="../../../../UIElementsSchema/UIElements.xsd" editor-extension-mode="True">
     <Style src="project://database/Assets/Unknown%20Utils/Audio%20Manager/USS/EditorUss.uss?fileID=7433441132597879392&amp;guid=8260b381bade7c3408a4340bf2b4ee9a&amp;type=3#EditorUss"/>
     <Style src="project://database/Assets/Unknown%20Utils/Audio%20Manager/USS/Unknown%20Audio%20Config%20Override%20Default%20Uss.uss?fileID=7433441132597879392&amp;guid=1aa52c0a64b604d44860249e7a32f809&amp;type=3#Unknown Audio Config Override Default Uss"/>
+    <Style src="project://database/Assets/Unknown%20Utils/Audio%20Manager/USS/Unity%20Defaults/Tab%20Group.uss?fileID=7433441132597879392&amp;guid=64f7142cd4ac10c4dbf3262ba109091d&amp;type=3#Tab Group"/>
     <ui:VisualElement name="unknown-audio-config" style="flex-shrink: 0; justify-content: space-between; padding-bottom: 10px;">
         <ui:VisualElement style="flex-grow: 1; flex-direction: row; flex-shrink: 0; width: 100%; justify-content: space-between;">
             <ui:TextField label="" placeholder-text="Audio Config Name" name="AudioConfigName" binding-path="audioID.id" tooltip="Audio name [Same as file name]" is-delayed="true" style="margin-bottom: 7px; margin-top: 7px; width: 50%;"/>

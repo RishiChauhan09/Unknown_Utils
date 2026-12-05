@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using UnityEditor;
 using UnityEditor.UIElements;
@@ -467,6 +468,15 @@ namespace Unknown.Manager.AudioManager {
 
             UnknownAudioConfig audioConfig = serializedObject.targetObject as UnknownAudioConfig;
 
+            if(audioConfig.GetAudioClips().Count == 0) {
+                EditorUtility.DisplayDialog(
+                    "Warning",
+                    "Make sure there is audio clip assigned in audio config",
+                    "Ok"
+                );
+                return;
+            }
+
             UnknownAudioClip audioClipInfo = audioConfig.PickNewClip(out int index);
 
             if(!clipDrawersByIndex.ContainsKey(index)) {
@@ -493,6 +503,40 @@ namespace Unknown.Manager.AudioManager {
 
             } else {
                 playTestingAudioButton.text = "▶";
+            }
+        }
+
+        public void PlayAudioFromExternal(Button buttonToHandle) {
+            if(this.audioPlayer != null && this.audioPlayer.IsPlaying()) {
+                this.audioPlayer.Stop();
+                this.audioPlayer.Destroy();
+                this.audioPlayer = null;
+                buttonToHandle.text = "▶";
+                return;
+            }
+
+            UnknownAudioConfig audioConfig = serializedObject.targetObject as UnknownAudioConfig;
+
+            UnknownAudioClip audioClipInfo = audioConfig.PickNewClip(out int index);
+
+            if(!clipDrawersByIndex.ContainsKey(index)) {
+                Debug.LogWarning("Error in finding the index to play audio");
+            }
+
+            EditorAudioPlayer audioPlayer = clipDrawersByIndex[index].PlayOrStopUsingAudioConfig(audioClipInfo.volume * audioConfig.GetMasterVolume(),
+                audioConfig.GetPitch());
+
+            this.audioPlayer = audioPlayer;
+
+            if(audioPlayer.IsPlaying()) {
+                buttonToHandle.text = "■";
+
+                audioPlayer.OnComplete(() => {
+                    buttonToHandle.text = "▶";
+                });
+
+            } else {
+                buttonToHandle.text = "▶";
             }
         }
 

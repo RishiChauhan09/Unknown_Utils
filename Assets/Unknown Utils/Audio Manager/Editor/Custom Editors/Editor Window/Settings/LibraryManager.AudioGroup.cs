@@ -26,28 +26,106 @@ namespace Unknown.Manager.AudioManager {
 
             audioGroupsListView.Clear();
 
-            InitGroupListView();
-            UpdateGroupListView();
+            UpdateGroupListViewInfo();
+            ShowGroupListView();
         }
 
         /// <summary>
         /// One-time list view configuration (item factory, binding, event handlers).
         /// Handlers are unsubscribed before subscribing so calling setup twice never duplicates them.
         /// </summary>
-        private void InitGroupListView() {
+        private void ShowGroupListView() {
+
+            audioGroupsHeadingLabel.text = $"Audio Groups ({audioGroupNames.Count})";
 
             audioGroupsListView.makeItem = () => {
-                var label = new Label();
-                label.style.paddingLeft = 15;
-                label.style.unityTextAlign = TextAnchor.MiddleLeft;
-                return label;
+                VisualElement visualElement = new VisualElement();
+                visualElement.style.flexDirection = FlexDirection.Row;
+
+                AudioPickerStyle.SetMargin(visualElement, 2f, 2f, 0f, 0f);
+                AudioPickerStyle.SetRadius(visualElement, 5f);
+                AudioPickerStyle.SetPadding(visualElement, 0f, 5f);
+
+                visualElement.style.alignItems = Align.Center;
+
+                visualElement.style.height = 30f;
+
+                // ===============================================
+                // drag & drop
+                // ===============================================
+
+                visualElement.RegisterCallback<DragUpdatedEvent>(e => {
+                    if(!CanDropConfigOn(visualElement, out var config, out var source, out var target)) 
+                        return;
+                    
+
+                    DragAndDrop.visualMode = DragAndDropVisualMode.Move;
+                    visualElement.AddToClassList("drop-hover");
+                    e.StopPropagation();
+                });
+
+                visualElement.RegisterCallback<DragLeaveEvent>(_ => visualElement.RemoveFromClassList("drop-hover"));
+                visualElement.RegisterCallback<DragExitedEvent>(_ => visualElement.RemoveFromClassList("drop-hover"));
+
+                visualElement.RegisterCallback<DragPerformEvent>(e => {
+                    visualElement.RemoveFromClassList("drop-hover");
+
+                    if(!CanDropConfigOn(visualElement, out var config, out var source, out var target)) 
+                        return;
+
+                    DragAndDrop.AcceptDrag();
+                    e.StopPropagation();
+                    MoveConfigToGroup(config, source, target);
+                });
+
+                // ===============================================
+                // end of drag & drop
+                // ===============================================
+
+                return visualElement;
             };
 
             audioGroupsListView.bindItem = (element, index) => {
                 if(index < 0 || index >= audioGroupNames.Count)
                     return;
 
-                ((Label)element).text = audioGroupNames[index];
+                VisualElement rootVisual = element as VisualElement;
+
+                rootVisual.Clear();
+
+                Image folderIcon = new Image();
+                folderIcon.sprite = folderIconSprite;
+                folderIcon.style.width = 17;
+                folderIcon.style.height = 17;
+                folderIcon.tintColor = new Color32(105, 125, 177, 255);
+                folderIcon.style.marginRight = 5;
+                rootVisual.Add(folderIcon);
+
+                Label groupName = new Label(audioGroupNames[index]);
+                rootVisual.Add(groupName);
+
+                ToolbarSpacer spacer = new ToolbarSpacer();
+                spacer.style.flexGrow = 1;
+                rootVisual.Add(spacer);
+
+                VisualElement configCountVisualParent = new VisualElement();
+                configCountVisualParent.style.backgroundColor = Color.gray2;
+                configCountVisualParent.style.alignItems = Align.Center;
+                configCountVisualParent.style.justifyContent = Justify.Center;
+                AudioPickerStyle.SetRadius(configCountVisualParent, 10f);
+                AudioPickerStyle.SetPadding(configCountVisualParent, 0f, 2f);
+
+                configCountVisualParent.style.height = Length.Percent(80);
+                configCountVisualParent.style.width = 40f;
+
+                Label configsCount = new Label(AudioDatabase.GetDatabase().GetGroup(audioGroupNames[index]).audioConfigs.Count.ToString());
+                configsCount.style.unityFontStyleAndWeight = FontStyle.Bold;
+                configCountVisualParent.Add(configsCount);
+
+                rootVisual.Add(configCountVisualParent);
+
+                element.userData = audioGroupNames[index];
+                element.RemoveFromClassList("drop-hover");
             };
 
             audioGroupsListView.itemsSource = audioGroupNames;
@@ -61,12 +139,20 @@ namespace Unknown.Manager.AudioManager {
 
             groupRemoveButton.clicked -= RemoveSelectedAudioGroups;
             groupRemoveButton.clicked += RemoveSelectedAudioGroups;
+
+            UpdateGroupEmptyElement();
+        }
+
+        private void UpdateGroupEmptyElement() {
+            bool isEmpty = audioGroupsListView.itemsSource.Count == 0;
+            emptyAudioGroupListElement.style.display = isEmpty ? DisplayStyle.Flex : DisplayStyle.None;
+            audioGroupsListView.style.display = isEmpty ? DisplayStyle.None : DisplayStyle.Flex;
         }
 
         /// <summary>
         /// For updating audio group list
         /// </summary>
-        private void UpdateGroupListView() {
+        private void UpdateGroupListViewInfo() {
             audioGroupNames.Clear();
             audioGroupNames.AddRange(AudioDatabase.GetGroupsName());
 
@@ -135,7 +221,7 @@ namespace Unknown.Manager.AudioManager {
                 AssetDatabase.SaveAssets();
 
                 // keep the list in sync with the new name
-                UpdateGroupListView();
+                UpdateGroupListViewInfo();
             };
             audioGroupNameTextField.RegisterValueChangedCallback(groupNameChangedCallback);
 
@@ -205,7 +291,8 @@ namespace Unknown.Manager.AudioManager {
             EditorUtility.SetDirty(audioGroup);
             AssetDatabase.SaveAssets();
 
-            UpdateGroupListView();
+            UpdateGroupListViewInfo();
+            UpdateGroupEmptyElement();
         }
 
         // ------------------------------------------------------------------
@@ -254,8 +341,79 @@ namespace Unknown.Manager.AudioManager {
             AssetDatabase.SaveAssets();
 
             audioGroupsListView.ClearSelection();
-            UpdateGroupListView();
+            UpdateGroupListViewInfo();
+            UpdateGroupEmptyElement();
         }
+
+        #region Helper Methods
+
+        private static bool CanDropConfigOn(VisualElement row, out UnknownAudioConfig config, out UnknownAudioGroup source, out UnknownAudioGroup target) {
+            config = DragAndDrop.GetGenericData("AudioConfig") as UnknownAudioConfig;
+            source = DragAndDrop.GetGenericData("SourceGroup") as UnknownAudioGroup;
+            target = null;
+
+            if(config == null || source == null || row.userData is not string groupName)
+                return false;
+
+            if(!AudioDatabase.IsAudioGroupValid(groupName, out target) || target == null)
+                return false;
+
+            return target != source;
+        }
+
+        private void MoveConfigToGroup(UnknownAudioConfig config, UnknownAudioGroup source, UnknownAudioGroup target) {
+            if(config == null || source == null || target == null || source == target)
+                return;
+
+            string id = config.GetAudioID().id;
+
+            if(target.HasAudioConfigOfName(id)) {
+                ShowNotification(new GUIContent($"'{id}' already exists in {target.groupName}"), 1f);
+                return;
+            }
+
+            // move the asset file into the target group's folder
+            string mainPath = AudioManagerSettings.GetAudiomanagerSettings().mainFolderPath;
+            string newFolder = Path.Combine(mainPath, target.groupName);
+
+            if(!Directory.Exists(newFolder)) {
+                Directory.CreateDirectory(newFolder);
+                AssetDatabase.Refresh();
+            }
+
+            string oldPath = AssetDatabase.GetAssetPath(config);
+            string newPath = Path.Combine(newFolder, id + ".asset").Replace('\\', '/');
+
+            // unbind the inspectors first so no editor points at the asset while it moves
+            audioConfigListView.ClearSelection();
+            audioConfigListView.itemsSource = null;
+
+            string error = AssetDatabase.MoveAsset(oldPath, newPath);
+            if(!string.IsNullOrEmpty(error)) {
+                Debug.LogError($"Couldn't move audio config: {error}");
+                audioConfigListView.itemsSource = source.audioConfigs;
+                return;
+            }
+
+            // update data
+            config.GetAudioID().groupName = target.groupName;
+
+            int index = source.audioConfigs.IndexOf(config);
+            if(index >= 0)
+                source.RemoveConfig(index);
+
+            target.AddConfig(config);
+
+            EditorUtility.SetDirty(config);
+            EditorUtility.SetDirty(source);
+            EditorUtility.SetDirty(target);
+            AssetDatabase.SaveAssets();
+
+            // refresh the config list and the group counts
+            UpdateAudioConfigListWithCurrentGroup();
+        }
+
+        #endregion
 
     }
 

@@ -1,29 +1,32 @@
 <ui:UXML xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" noNamespaceSchemaLocation="../../../../../UIElementsSchema/UIElements.xsd" editor-extension-mode="True">
-    <Style src="project://database/Assets/Unknown%20Utils/Audio%20Manager/USS/Tab%20View%20Uss.uss?fileID=7433441132597879392&amp;guid=1c9dbb4f3dd08ae4883a0f894be35026&amp;type=3#Tab View Uss"/>
     <Style src="project://database/Assets/Unknown%20Utils/Audio%20Manager/USS/Library%20Manager.uss?fileID=7433441132597879392&amp;guid=356799300a26e1d478b636a6f38f5d7f&amp;type=3#Library Manager"/>
     <Style src="project://database/Assets/Unknown%20Utils/Audio%20Manager/USS/Unity%20Defaults/Button.uss?fileID=7433441132597879392&amp;guid=06cad075cba177747883e54c25747a7f&amp;type=3#Button"/>
+    <Style src="project://database/Assets/Unknown%20Utils/Audio%20Manager/USS/Unity%20Defaults/Tab%20Group.uss?fileID=7433441132597879392&amp;guid=64f7142cd4ac10c4dbf3262ba109091d&amp;type=3#Tab Group"/>
     <ui:VisualElement style="flex-grow: 1; position: absolute; top: 0; right: 0; bottom: 0; left: 0; background-color: rgb(51, 51, 53);"/>
     <ui:VisualElement name="Top-Buttons" style="flex-grow: 0; flex-direction: row; justify-content: space-between; display: none;">
         <ui:Button text="Refresh Database" name="RefreshDatabaseButton" tooltip="Refreshes Database &amp; all Audio Groups checking if there is any remaining audio config or audio group" class="button" style="height: 35px; margin-bottom: 5px; margin-top: 5px; margin-right: 1px; margin-left: 5px; flex-grow: 1; font-size: 14px;"/>
         <ui:Button text="Refresh Library" name="RefreshLibraryButton" tooltip="Refreshes Database &amp; all Audio Groups checking if there is any remaining audio config or audio group" class="button" style="height: 35px; margin-bottom: 5px; margin-top: 5px; margin-right: 5px; margin-left: 0; flex-grow: 1; font-size: 14px;"/>
     </ui:VisualElement>
-    <ui:TabView name="MainTabView" style="flex-grow: 1; min-height: 0;">
-        <ui:Tab label="Audio Settings" name="GroupSettings" icon-image="project://database/Assets/Unknown%20Utils/Audio%20Manager/Sprites/Editor%20Icons/Volume%20White.png?fileID=21300000&amp;guid=b005a1fbb994a434ab3b5ea3a6e4fa30&amp;type=3#Volume White" style="flex-shrink: 0; flex-grow: 1; min-height: 0;">
+    <ui:TabView name="MainTabView" style="flex-grow: 1; min-height: 0; flex-shrink: 1; flex-basis: 0;">
+        <ui:Tab label="Audio Settings" name="GroupSettings" icon-image="project://database/Assets/Unknown%20Utils/Audio%20Manager/Sprites/Editor%20Icons/Volume%20White.png?fileID=21300000&amp;guid=b005a1fbb994a434ab3b5ea3a6e4fa30&amp;type=3#Volume White" style="flex-shrink: 0; flex-grow: 1; min-height: 0; flex-basis: 0;">
             <ui:VisualElement name="Search-Container" style="flex-grow: 0; margin-top: 4px; margin-bottom: 4px;">
                 <uie:ToolbarSearchField name="AudioConfigSearchBar" placeholder-text="Search Audio Configs..." style="width: 98%; align-self: center; margin-top: 7px; margin-bottom: 7px; margin-right: 7px; margin-left: 7px; border-top-width: 2px; border-right-width: 2px; border-bottom-width: 2px; border-left-width: 2px; border-left-color: rgb(72, 72, 72); border-right-color: rgb(72, 72, 72); border-top-color: rgb(72, 72, 72); border-bottom-color: rgb(72, 72, 72); height: 26px; min-height: 35px; border-top-left-radius: 10px; border-top-right-radius: 10px; border-bottom-right-radius: 10px; border-bottom-left-radius: 10px; -unity-font-style: bold;"/>
             </ui:VisualElement>
-            <ui:VisualElement name="" style="flex-grow: 1; margin-left: 5px; margin-right: 5px; margin-top: 5px; margin-bottom: 5px; background-color: rgb(48, 48, 50); border-top-width: 1px; border-right-width: 1px; border-bottom-width: 1px; border-left-width: 1px; border-left-color: rgb(101, 101, 101); border-right-color: rgb(101, 101, 101); border-top-color: rgb(101, 101, 101); border-bottom-color: rgb(101, 101, 101); padding-top: 5px; padding-right: 5px; padding-bottom: 5px; padding-left: 5px; border-top-left-radius: 7px; border-top-right-radius: 7px; border-bottom-right-radius: 7px; border-bottom-left-radius: 7px; flex-shrink: 0;">
+            <ui:VisualElement name="" style="flex-grow: 1; margin-left: 5px; margin-right: 5px; margin-top: 5px; margin-bottom: 5px; background-color: rgb(48, 48, 50); border-top-width: 1px; border-right-width: 1px; border-bottom-width: 1px; border-left-width: 1px; border-left-color: rgb(101, 101, 101); border-right-color: rgb(101, 101, 101); border-top-color: rgb(101, 101, 101); border-bottom-color: rgb(101, 101, 101); padding-top: 5px; padding-right: 5px; padding-bottom: 5px; padding-left: 5px; border-top-left-radius: 7px; border-top-right-radius: 7px; border-bottom-right-radius: 7px; border-bottom-left-radius: 7px; flex-shrink: 0; min-height: 0; flex-basis: 0;">
                 <ui:VisualElement name="AudioGroup-Header-Container" style="flex-grow: 0; flex-direction: row; align-items: center;">
                     <ui:Label text="Audio Groups (25)" name="AudioGroupsLabel" style="font-size: 16px; -unity-font-style: bold;"/>
                     <uie:ToolbarSpacer style="flex-grow: 1;"/>
                     <ui:Button text="Add Group" name="AddAudioGroupButton" style="width: 101px; height: 24px; padding-top: 5px; padding-bottom: 5px;"/>
                     <ui:Button text="Remove Group" name="RemoveAudioGroupButton" style="width: 115px; height: 24px; padding-top: 5px; padding-bottom: 5px;"/>
                 </ui:VisualElement>
-                <ui:VisualElement name="AudioGroupNConfig-Container" style="flex-grow: 1; flex-direction: row; margin-top: 7px; flex-shrink: 0;">
-                    <ui:VisualElement style="width: 35%; flex-shrink: 0;">
-                        <ui:ListView name="GroupListView" header-title="Audio Groups" show-foldout-header="false" show-bound-collection-size="false" fixed-item-height="25" style="flex-grow: 1; -unity-text-align: middle-left; font-size: 14px; margin-left: 7px; margin-right: 7px; -unity-font-style: normal; flex-shrink: 0;"/>
+                <ui:VisualElement name="AudioGroupNConfig-Container" style="flex-grow: 1; flex-direction: row; margin-top: 7px; flex-shrink: 1; min-height: 0;">
+                    <ui:VisualElement style="width: 35%; flex-shrink: 0; border-top-left-radius: 10px; border-top-right-radius: 10px; border-bottom-right-radius: 10px; border-bottom-left-radius: 10px; background-color: rgb(43, 43, 45); margin-right: 7px;">
+                        <ui:ListView name="GroupListView" header-title="Audio Groups" show-foldout-header="false" show-bound-collection-size="false" fixed-item-height="25" virtualization-method="DynamicHeight" style="flex-grow: 1; -unity-text-align: middle-left; font-size: 14px; -unity-font-style: normal; flex-shrink: 1; min-height: 0; flex-basis: 0; display: flex;"/>
+                        <ui:VisualElement name="EmptyAudioGroupListElement" style="flex-grow: 1; display: none;">
+                            <ui:Label text="No Audio Group..." style="flex-grow: 1; -unity-font-style: bold; -unity-text-align: middle-center; font-size: 32px; white-space: normal;"/>
+                        </ui:VisualElement>
                     </ui:VisualElement>
-                    <ui:VisualElement name="AudioConfigContainer" style="flex-grow: 1; display: flex; width: 65%;">
+                    <ui:VisualElement name="AudioConfigContainer" style="flex-grow: 1; display: flex; width: 65%; min-height: 0; flex-shrink: 1; flex-basis: 0;">
                         <ui:VisualElement name="FolderIcon-GroupName-Container" style="flex-grow: 0; flex-direction: row;">
                             <ui:Image source="project://database/Assets/Unknown%20Utils/Audio%20Manager/Sprites/Editor%20Icons/Folder%20White%20Icon.png?fileID=21300000&amp;guid=348b89185dff178459715daee14c994c&amp;type=3#Folder White Icon" tint-color="rgb(105, 125, 177)" style="width: 75px; height: 75px;"/>
                             <uie:ToolbarSpacer style="flex-grow: 0.1;"/>
@@ -34,13 +37,18 @@
                         </ui:VisualElement>
                         <ui:VisualElement name="Line" style="flex-grow: 0; height: 2px; background-color: rgb(69, 69, 72); margin-top: 6px; margin-bottom: 6px;"/>
                         <ui:VisualElement name="AudioConfigHeader-AddNRemove-Container" style="flex-grow: 0; flex-direction: row;">
-                            <ui:Label text="Audio Config (25)" name="AudioConfigsLabel" style="font-size: 16px; -unity-font-style: bold;"/>
+                            <ui:Label text="Audio Configs" name="AudioConfigsLabel" style="font-size: 16px; -unity-font-style: bold;"/>
                             <uie:ToolbarSpacer style="flex-grow: 1;"/>
                             <ui:Button text="Add Config" name="AddAudioConfigButton" style="height: 24px;"/>
                             <ui:Button text="Remove Config" name="RemoveAudioConfigButton" style="height: 24px;"/>
                         </ui:VisualElement>
                         <ui:VisualElement name="Line" style="flex-grow: 0; height: 2px; background-color: rgb(69, 69, 72); margin-top: 6px; margin-bottom: 6px;"/>
-                        <ui:ListView header-title="Audio Configs" name="AudioConfigList" virtualization-method="DynamicHeight" selection-type="Multiple" style="flex-shrink: 1; flex-grow: 1; margin-left: 7px; margin-right: 7px;"/>
+                        <ui:VisualElement style="flex-grow: 1; flex-basis: 0; min-height: 0; min-width: 0; margin-right: 7px; margin-left: 7px; background-color: rgb(43, 43, 45); border-top-left-radius: 5px; border-top-right-radius: 5px; border-bottom-right-radius: 5px; border-bottom-left-radius: 5px;">
+                            <ui:ListView header-title="Audio Configs" name="AudioConfigList" virtualization-method="DynamicHeight" selection-type="Multiple" style="flex-shrink: 1; flex-grow: 1; min-width: 0; min-height: 0; flex-basis: 0; display: flex;"/>
+                            <ui:VisualElement name="EmptyAudioConfigListElement" style="flex-grow: 1; display: none;">
+                                <ui:Label text="It&apos;s a little quiet here..." style="flex-grow: 1; -unity-text-align: middle-center; font-size: 32px; -unity-font-style: bold; white-space: normal;"/>
+                            </ui:VisualElement>
+                        </ui:VisualElement>
                     </ui:VisualElement>
                 </ui:VisualElement>
             </ui:VisualElement>
@@ -52,8 +60,8 @@
             </ui:VisualElement>
         </ui:Tab>
     </ui:TabView>
-    <ui:VisualElement style="flex-grow: 0;">
-        <ui:VisualElement style="flex-grow: 0; margin-left: 5px; margin-right: 5px; margin-bottom: 5px; border-top-width: 2px; border-right-width: 2px; border-bottom-width: 2px; border-left-width: 2px; border-left-color: rgb(0, 0, 0); border-right-color: rgb(0, 0, 0); border-top-color: rgb(0, 0, 0); border-bottom-color: rgb(0, 0, 0); padding-top: 5px; padding-bottom: 5px; padding-right: 5px; padding-left: 5px; margin-top: 5px; background-color: rgb(72, 72, 72); flex-direction: row; justify-content: space-around;">
+    <ui:VisualElement style="height: 50px; flex-shrink: 0;">
+        <ui:VisualElement style="flex-grow: 1; margin-left: 5px; margin-right: 5px; margin-bottom: 5px; border-top-width: 2px; border-right-width: 2px; border-bottom-width: 2px; border-left-width: 2px; border-left-color: rgb(0, 0, 0); border-right-color: rgb(0, 0, 0); border-top-color: rgb(0, 0, 0); border-bottom-color: rgb(0, 0, 0); padding-top: 5px; padding-bottom: 5px; padding-right: 5px; padding-left: 5px; margin-top: 5px; background-color: rgb(72, 72, 72); flex-direction: row; justify-content: space-around;">
             <ui:Button text="Refresh Database" name="RefreshDatabaseButton" style="height: 24px; margin-top: 0; margin-right: 0; margin-bottom: 0; margin-left: 0; width: 49%; padding-top: 1px; padding-right: 1px; padding-bottom: 1px; padding-left: 1px;"/>
             <ui:Button text="Refresh Library" name="RefreshLibraryButton" style="height: 24px; padding-right: 1px; padding-left: 1px; margin-top: 0; margin-right: 0; margin-bottom: 0; margin-left: 0; width: 49%;"/>
         </ui:VisualElement>

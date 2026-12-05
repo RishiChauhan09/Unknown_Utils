@@ -581,8 +581,8 @@ MonoBehaviour:
     id: 
     groupName: 
   effectAudioID:
-    id: 
-    groupName: 
+    id: UI Click
+    groupName: Main Menu
   audioTypeMask:
     maskValue: 4223
   colorTesting: {r: 0.31764707, g: 0.31764707, b: 0.31764707, a: 0}
