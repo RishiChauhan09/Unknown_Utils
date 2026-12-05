@@ -79,33 +79,18 @@ namespace Unknown.Manager.AudioManager {
                 element.Clear();
             };
 
-            audioConfigListView.onAdd = _ => PromptAddConfig();
-
-            audioConfigListView.onRemove = _ => RemoveSelectedConfigs();
-
             audioConfigListView.reorderable = false;
             audioConfigListView.RegisterCallback<DragUpdatedEvent>(OnConfigListDragUpdated);
             audioConfigListView.RegisterCallback<DragPerformEvent>(OnConfigListDragPerform);
 
+            configAddButton.clicked -= PromptAddConfig;
+            configAddButton.clicked += PromptAddConfig;
+
+            configRemoveButton.clicked -= RemoveSelectedConfigs;
+            configRemoveButton.clicked += RemoveSelectedConfigs;
+
             audioConfigListView.itemsSource = audioGroup.audioConfigs;
 
-        }
-
-        /// <summary>
-        /// Back button updation & configuration
-        /// </summary>
-        private void SetupBackButton() {
-            backButtonAudioConfig.clicked += () => {
-                audioConfigVisualElement.style.display = DisplayStyle.None;
-                audioGroupVisualElement.style.display = DisplayStyle.Flex;
-
-                if(currentAudioGroup != null)
-                    currentAudioGroup.OnAudioConfigsUpdate -= UpdateAudioConfigListWithCurrentGroup;
-
-                currentAudioGroup = null;
-
-                UpdateGroupListView();
-            };
         }
 
         #region config events 

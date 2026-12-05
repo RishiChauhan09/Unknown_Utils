@@ -52,14 +52,15 @@ namespace Unknown.Manager.AudioManager {
 
             audioGroupsListView.itemsSource = audioGroupNames;
 
-            audioGroupsListView.itemsChosen -= OnAudioGroupsChosen;
-            audioGroupsListView.itemsChosen += OnAudioGroupsChosen;
+            // ===== setting up add group and all things =====
+            audioGroupsListView.selectionChanged -= OnAudioGroupsChosen;
+            audioGroupsListView.selectionChanged += OnAudioGroupsChosen;
 
-            audioGroupsListView.onAdd -= OnAddGroupClicked;
-            audioGroupsListView.onAdd += OnAddGroupClicked;
+            groupAddButton.clicked -= PromptAddGroup;
+            groupAddButton.clicked += PromptAddGroup;
 
-            audioGroupsListView.onRemove -= OnRemoveGroupClicked;
-            audioGroupsListView.onRemove += OnRemoveGroupClicked;
+            groupRemoveButton.clicked -= RemoveSelectedAudioGroups;
+            groupRemoveButton.clicked += RemoveSelectedAudioGroups;
         }
 
         /// <summary>
@@ -90,18 +91,10 @@ namespace Unknown.Manager.AudioManager {
             OpenAudioGroup(audioGroup);
         }
 
-        private void OnAddGroupClicked(BaseListView _) => PromptAddGroup();
-
-        private void OnRemoveGroupClicked(BaseListView _) => RemoveSelectedAudioGroups();
-
         /// <summary>
         /// Switches to the config view of the given audio group and binds the name field.
         /// </summary>
         private void OpenAudioGroup(UnknownAudioGroup audioGroup) {
-
-            audioGroupVisualElement.style.display = DisplayStyle.None;
-            audioConfigVisualElement.style.display = DisplayStyle.Flex;
-
             if(groupNameChangedCallback != null)
                 audioGroupNameTextField.UnregisterValueChangedCallback(groupNameChangedCallback);
 

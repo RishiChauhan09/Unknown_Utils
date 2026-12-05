@@ -1,4 +1,5 @@
 using UnityEditor;
+using UnityEditor.UIElements;
 using UnityEngine;
 using UnityEngine.UIElements;
 
@@ -16,22 +17,29 @@ namespace Unknown.Manager.AudioManager {
         private const string REFRESH_LIBRARY_BUTTON = "RefreshLibraryButton";
         private Button refreshLibraryButton;
 
-        // ===== Group Panel Related =====
-        private const string GROUP_CONTAINER = "GroupContainer";
-        private VisualElement audioGroupVisualElement;
+        // ===== Audio Group Related =====
+        private const string GROUP_ADD_BUTTON = "AddAudioGroupButton";
+        private Button groupAddButton;
+        private const string GROUP_REMOVE_BUTTON = "RemoveAudioGroupButton";
+        private Button groupRemoveButton;
+        private const string AUDIO_GROUP_TEXT_FIELD = "GroupNameTextField";
+        private TextField audioGroupNameTextField;
         private const string GROUP_LIST_VIEW = "GroupListView";
         private ListView audioGroupsListView;
 
+        // ===== Search Things =====
+        private const string AUDIO_CONFIG_SEARCH_BAR = "AudioConfigSearchBar";
+        private ToolbarSearchField audioConfigSearchBar;
 
-        // ===== Config Panel Related =====
-        private const string AUDIO_CONFIG_CONTAINER = "AudioConfigContainer";
-        private VisualElement audioConfigVisualElement;
-        private const string BACK_BUTTON_AUDIO_CONFIG = "BackButton";
-        private Button backButtonAudioConfig;
-        private const string AUDIO_GROUP_TEXT_FIELD = "GroupNameTextField";
-        private TextField audioGroupNameTextField;
+
+        // ===== Audio Config Related =====
+        private const string CONFIG_ADD_BUTTON = "AddAudioConfigButton";
+        private Button configAddButton;
+        private const string CONFIG_REMOVE_BUTTON = "RemoveAudioConfigButton";
+        private Button configRemoveButton;
         private const string AUDIO_CONFIG_LIST_VIEW = "AudioConfigList";
         private ListView audioConfigListView;
+
 
         // =================== Overall Settings ===================
         private const string SELECT_FOLDER_BUTTON = "SelectFolderButton";
@@ -48,7 +56,7 @@ namespace Unknown.Manager.AudioManager {
         [MenuItem(UnknownNames.ToolbarPath + "/Library Manager")]
         public static void ShowWindow() {
             LibraryManager window = GetWindow<LibraryManager>();
-            window.titleContent = new GUIContent("Library Manager");
+            window.titleContent = new GUIContent("Audio Library Manager");
             window.Show();
         }
 
@@ -68,9 +76,6 @@ namespace Unknown.Manager.AudioManager {
             // ========== group panel updating ==========
             SetupAudioGroupListView();      // this automatically updates audio config List when group is double clicked
 
-            // ========== audio config updating ==========
-            SetupBackButton();
-
             // ========== overall settings ==========
             SetupOverallSettingsUI();
         }
@@ -83,12 +88,16 @@ namespace Unknown.Manager.AudioManager {
             refreshLibraryButton = root.Q<Button>(REFRESH_LIBRARY_BUTTON);
 
             // audio group
-            audioGroupVisualElement = root.Q<VisualElement>(GROUP_CONTAINER);
             audioGroupsListView = root.Q<ListView>(GROUP_LIST_VIEW);
+            groupAddButton = root.Q<Button>(GROUP_ADD_BUTTON);
+            groupRemoveButton = root.Q<Button>(GROUP_REMOVE_BUTTON);  
+
+            // search things
+            audioConfigSearchBar = root.Q<ToolbarSearchField>(AUDIO_CONFIG_SEARCH_BAR);
 
             // audio config
-            audioConfigVisualElement = root.Q<VisualElement>(AUDIO_CONFIG_CONTAINER);
-            backButtonAudioConfig = root.Q<Button>(BACK_BUTTON_AUDIO_CONFIG);
+            configAddButton = root.Q<Button>(CONFIG_ADD_BUTTON);
+            configRemoveButton = root.Q<Button>(CONFIG_REMOVE_BUTTON);
             audioGroupNameTextField = root.Q<TextField>(AUDIO_GROUP_TEXT_FIELD);
             audioConfigListView = root.Q<ListView>(AUDIO_CONFIG_LIST_VIEW);
 
@@ -107,15 +116,20 @@ namespace Unknown.Manager.AudioManager {
             };
 
             refreshLibraryButton.clicked += () => {
-                audioGroupVisualElement.style.display = DisplayStyle.Flex;
-                audioConfigVisualElement.style.display = DisplayStyle.None;
-
                 foreach(UnknownAudioGroup audioGroup in AudioDatabase.GetDatabase().audioGroups) {
                     audioGroup.ResetAudioConfigChangeEvent();
                 }
 
                 SetupAudioGroupListView();
             };
+        }
+
+        #endregion
+
+        #region Search 
+
+        private void SetupSearchBar() {
+
         }
 
         #endregion

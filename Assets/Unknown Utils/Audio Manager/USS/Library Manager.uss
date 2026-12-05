@@ -1,3 +1,47 @@
 :root {
+}
 
+#MainTabView > #GroupSettings > .unity-scroll-view--vertical > #AudioConfigContainer > .unity-toolbar > #GroupNameTextField > #unity-text-input {
+    background-color: rgb(64, 64, 64);
+}
+
+.button {
+    background-color: rgb(53, 53, 53);
+    border-top-width: 2px;
+    border-right-width: 2px;
+    border-bottom-width: 2px;
+    border-left-width: 2px;
+    border-left-color: rgb(0, 0, 0);
+    border-right-color: rgb(0, 0, 0);
+    border-top-color: rgb(0, 0, 0);
+    border-bottom-color: rgb(0, 0, 0);
+}
+
+.button:hover {
+    background-color: rgb(63, 63, 63);
+}
+
+.button:active {
+    background-color: rgb(38, 38, 38);
+}
+
+.unity-scroll-view--vertical > VisualElement > #AudioConfigSearchBar > #unity-search {
+    width: 14px;
+    height: 14px;
+}
+
+.unity-scroll-view--vertical > VisualElement > #AudioConfigSearchBar > .unity-search-field-base__text-field {
+    margin-left: 4px;
+    height: 100%;
+    align-items: center;
+}
+
+.unity-scroll-view--vertical > VisualElement > #AudioConfigSearchBar > .unity-search-field-base__text-field > #unity-text-input {
+    font-size: 14px;
+    height: 100%;
+}
+
+.unity-scroll-view--vertical > VisualElement > #AudioConfigSearchBar > #unity-cancel {
+    width: 18px;
+    height: 18px;
 }

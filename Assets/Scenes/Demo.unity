@@ -578,11 +578,11 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Testing
   loopAudioID:
-    id: Music
-    groupName: Main Menu
+    id: 
+    groupName: 
   effectAudioID:
-    id: Tesitng Audio
-    groupName: Main Menu
+    id: 
+    groupName: 
   audioTypeMask:
     maskValue: 4223
   colorTesting: {r: 0.31764707, g: 0.31764707, b: 0.31764707, a: 0}

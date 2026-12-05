@@ -16,3 +16,4 @@ MonoBehaviour:
   audioConfigs:
   - {fileID: 11400000, guid: 214d2bb9b263dba4c9e20ae723698c83, type: 2}
   - {fileID: 11400000, guid: 28b3f84e5c88f0346b517ab1393ab00e, type: 2}
+  - {fileID: 11400000, guid: 259f2f27c8e22be4d89251a0eed267f8, type: 2}

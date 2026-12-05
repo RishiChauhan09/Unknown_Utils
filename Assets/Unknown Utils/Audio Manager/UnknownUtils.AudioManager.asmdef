@@ -1,3 +1,14 @@
 {
-	"name": "UnknownUtils.AudioManager"
+    "name": "UnknownUtils.AudioManager",
+    "rootNamespace": "Unknown.Manager.AudioManager",
+    "references": [],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
 }
