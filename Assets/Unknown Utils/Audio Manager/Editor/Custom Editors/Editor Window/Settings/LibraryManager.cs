@@ -22,6 +22,12 @@ namespace Unknown.Manager.AudioManager {
         private const string REFRESH_LIBRARY_BUTTON = "RefreshLibraryButton";
         private Button refreshLibraryButton;
 
+        // ===== Main Panel =====
+        private const string MAIN_GROUP_N_CONFIG_CONTAINER = "MainGroupsNConfigContainer";
+        private VisualElement mainGroupNConfigContainer;
+        private const string SEARCH_CONTAINER = "SearchContainer";
+        private VisualElement searchContainer;
+
         // ===== Audio Group Related =====
         private const string AUDIO_GROUPS_HEADING_LABEL = "AudioGroupsLabel";
         private Label audioGroupsHeadingLabel;
@@ -39,6 +45,8 @@ namespace Unknown.Manager.AudioManager {
         // ===== Search Things =====
         private const string AUDIO_CONFIG_SEARCH_BAR = "AudioConfigSearchBar";
         private ToolbarSearchField audioConfigSearchBar;
+        private const string SEARCH_LISTVIEW = "SearchListView";
+        private ListView searchListView;
 
 
         // ===== Audio Config Related =====
@@ -83,20 +91,27 @@ namespace Unknown.Manager.AudioManager {
             // ========== setting up elements ==========
             UpdateElements(root);
 
-            // ========== main panel ==========
-            SetupMainPanelButtons();
+            // ========== serach bar ==========
+            SetupSearchBar();
 
             // ========== group panel updating ==========
-            SetupAudioGroupListView();      // this automatically updates audio config List when group is double clicked
+            SetupAudioGroupListView();      // this automatically updates audio config List when group is clicked
 
             // ========== overall settings ==========
             SetupOverallSettingsUI();
+
+            // ========== bottom panel ==========
+            SetupMainPanelButtons();
         }
 
         #region Private methods 
 
         private void UpdateElements(VisualElement root) {
             // main panel
+            mainGroupNConfigContainer = root.Q<VisualElement>(MAIN_GROUP_N_CONFIG_CONTAINER);
+            searchContainer = root.Q<VisualElement>(SEARCH_CONTAINER);
+
+            // bottom panel
             refreshDatabaseButton = root.Q<Button>(REFRESH_DATABASE_BUTTON);
             refreshLibraryButton = root.Q<Button>(REFRESH_LIBRARY_BUTTON);
 
@@ -109,6 +124,7 @@ namespace Unknown.Manager.AudioManager {
 
             // search things
             audioConfigSearchBar = root.Q<ToolbarSearchField>(AUDIO_CONFIG_SEARCH_BAR);
+            searchListView = root.Q<ListView>(SEARCH_LISTVIEW);
 
             // audio config
             audioConfigsHeaderLabel = root.Q<Label>(AUDIO_CONFIGS_HEADER_LABEL);
@@ -139,14 +155,6 @@ namespace Unknown.Manager.AudioManager {
 
                 SetupAudioGroupListView();
             };
-        }
-
-        #endregion
-
-        #region Search 
-
-        private void SetupSearchBar() {
-
         }
 
         #endregion

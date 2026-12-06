@@ -261,10 +261,26 @@ namespace Unknown.Manager.AudioManager {
 
         #region list creation methods 
 
+        #region list creation methods
+
+        /// <summary>
+        /// ListView bind callback for the config list of a group
+        /// </summary>
         private void BindAudioConfigItem_ListView(VisualElement element, int index, UnknownAudioGroup audioGroup) {
             if(index < 0 || index >= audioGroup.audioConfigs.Count)
                 return;
 
+            BuildAudioConfigRow(element, audioGroup.audioConfigs[index], audioGroup);
+        }
+
+        /// <summary>
+        /// dragGroup     = group the config is dragged from (null disables dragging).
+        /// showGroupName = adds a group badge in the header (used by the search list).
+        /// </summary>
+        private void BuildAudioConfigRow(VisualElement element, UnknownAudioConfig config, UnknownAudioGroup dragGroup, bool showGroupName = false) {
+
+            // rows are recycled, so reset everything first
+            element.style.opacity = 1f;
             element.Clear();
 
             // Destroy previous editor
@@ -273,7 +289,8 @@ namespace Unknown.Manager.AudioManager {
                 element.userData = null;
             }
 
-            UnknownAudioConfig config = audioGroup.audioConfigs[index];
+            if(config == null)
+                return;
 
             // Create editor for the current config
             Editor editor = Editor.CreateEditor(config);
@@ -321,6 +338,30 @@ namespace Unknown.Manager.AudioManager {
 
             header.Add(spacer);
 
+            // group badge (search list only)
+            if(showGroupName) {
+                VisualElement groupBadge = new VisualElement();
+                groupBadge.style.backgroundColor = Color.gray2;
+                groupBadge.style.alignItems = Align.Center;
+                groupBadge.style.justifyContent = Justify.Center;
+                groupBadge.style.marginRight = 6;
+                groupBadge.style.maxWidth = 120;
+                groupBadge.pickingMode = PickingMode.Ignore;
+                AudioPickerStyle.SetRadius(groupBadge, 10f);
+                AudioPickerStyle.SetPadding(groupBadge, 1f, 8f);
+
+                Label groupLabel = new Label(config.GetAudioID().groupName);
+                groupLabel.style.fontSize = 11;
+                groupLabel.style.unityFontStyleAndWeight = FontStyle.Bold;
+                groupLabel.style.opacity = 0.85f;
+                groupLabel.style.overflow = Overflow.Hidden;
+                groupLabel.style.textOverflow = TextOverflow.Ellipsis;
+                groupLabel.pickingMode = PickingMode.Ignore;
+
+                groupBadge.Add(groupLabel);
+                header.Add(groupBadge);
+            }
+
             // play button
             UnknownAudioConfigEditor audioConfigEditor = editor as UnknownAudioConfigEditor;
             Button playButton = new Button();
@@ -336,7 +377,7 @@ namespace Unknown.Manager.AudioManager {
                     return;
                 }
 
-                audioConfigEditor.PlayAudioFromExternal(playButton);
+                audioConfigEditor?.PlayAudioFromExternal(playButton);
             };
 
             header.Add(playButton);
@@ -346,45 +387,43 @@ namespace Unknown.Manager.AudioManager {
             header.style.alignItems = Align.Center;
             AudioPickerStyle.SetPadding(header, 2, 2);
 
-            // ======================================================== 
-            // drag and drop 
+            // ========================================================
+            // drag and drop (only when we know the source group)
             // ========================================================
 
-            Vector2 downPos = default;
-            bool pressed = false;
+            if(dragGroup != null) {
+                Vector2 downPos = default;
+                bool pressed = false;
 
-            header.RegisterCallback<PointerDownEvent>(e => {
-                // ignore presses that start on the play button
-                if(e.button != 0 || (e.target as VisualElement)?.GetFirstAncestorOfType<Button>() != null || e.target is Button)
-                    return;
+                header.RegisterCallback<PointerDownEvent>(e => {
+                    // ignore presses that start on the play button
+                    if(e.button != 0 || (e.target as VisualElement)?.GetFirstAncestorOfType<Button>() != null || e.target is Button)
+                        return;
 
-                pressed = true;
-                downPos = e.position;
-            }, TrickleDown.TrickleDown);
+                    pressed = true;
+                    downPos = e.position;
+                }, TrickleDown.TrickleDown);
 
-            header.RegisterCallback<PointerMoveEvent>(e => {
-                if(!pressed || (e.pressedButtons & 1) == 0)
-                    return;
+                header.RegisterCallback<PointerMoveEvent>(e => {
+                    if(!pressed || (e.pressedButtons & 1) == 0)
+                        return;
 
-                if(((Vector2)e.position - downPos).sqrMagnitude < 36f)
-                    return;
+                    if(((Vector2)e.position - downPos).sqrMagnitude < 36f)
+                        return;
 
-                pressed = false;
-                header.ReleasePointer(e.pointerId);
+                    pressed = false;
+                    header.ReleasePointer(e.pointerId);
 
-                DragAndDrop.PrepareStartDrag();
-                DragAndDrop.SetGenericData("AudioConfig", config);
-                DragAndDrop.SetGenericData("SourceGroup", audioGroup);
-                DragAndDrop.StartDrag(string.Empty);
+                    DragAndDrop.PrepareStartDrag();
+                    DragAndDrop.SetGenericData("AudioConfig", config);
+                    DragAndDrop.SetGenericData("SourceGroup", dragGroup);
+                    DragAndDrop.StartDrag(string.Empty);
 
-                BeginConfigDragVisual(element, config.GetAudioID().id, e.position);
-            });
+                    BeginConfigDragVisual(element, config.GetAudioID().id, e.position);
+                });
 
-            header.RegisterCallback<PointerUpEvent>(_ => pressed = false);
-
-            // ========================================================
-            // ending drag 
-            // ========================================================
+                header.RegisterCallback<PointerUpEvent>(_ => pressed = false);
+            }
 
             // inspector settings
             var inspector = new InspectorElement(editor);
@@ -398,8 +437,9 @@ namespace Unknown.Manager.AudioManager {
             element.Add(foldout);
 
             element.userData = editor;
-
         }
+
+        #endregion
 
         #endregion
 

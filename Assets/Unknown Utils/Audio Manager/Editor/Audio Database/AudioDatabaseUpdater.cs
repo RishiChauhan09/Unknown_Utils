@@ -9,6 +9,8 @@ namespace Unknown.Manager.AudioManager {
         [MenuItem("Tools/Unknown Utils/Audio Manager/Refresh Database")]
         public static void RefreshDatabase() {
 
+            Debug.Log("Refresh database called");
+
             AudioDatabase database = AudioDatabase.GetDatabase();
 
             if(database == null) {
