@@ -14,5 +14,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: UnknownUtils.AudioManager::Unknown.Manager.AudioManager.UnknownAudioGroup
   groupName: Demo
   audioConfigs:
-  - {fileID: 11400000, guid: b6beb16160d8401479ae820d70d16d5d, type: 2}
-  - {fileID: 11400000, guid: 4b2c8e1d2cd8a024aba728a8eca2ac26, type: 2}
+  - {fileID: 11400000, guid: 6a5a15c985eede741856b9df2cc420dc, type: 2}
+  - {fileID: 11400000, guid: 9f5699ef374a6c14c96b8b225c2314e4, type: 2}
+  - {fileID: 11400000, guid: 7cb9f4f708160df43b9868bb808e9bd1, type: 2}

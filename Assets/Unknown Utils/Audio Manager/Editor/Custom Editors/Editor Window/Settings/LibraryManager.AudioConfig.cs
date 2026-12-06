@@ -163,6 +163,13 @@ namespace Unknown.Manager.AudioManager {
 
             Undo.RecordObject(group, "Remove Audio Config");
 
+            RemoveAudioConfg(group, indices);
+        }
+
+        /// <summary>
+        /// Used to remove audio config from audio group using list of indexes
+        /// </summary>
+        private void RemoveAudioConfg(UnknownAudioGroup group, List<int> indices, bool setGroupDirty = true) {
             var pathsToDelete = new List<string>();
 
             foreach(int index in indices) {
@@ -177,7 +184,8 @@ namespace Unknown.Manager.AudioManager {
                 group.RemoveConfig(index);
             }
 
-            EditorUtility.SetDirty(group);
+            if(setGroupDirty)
+                EditorUtility.SetDirty(group);
 
             // Rebuild first so the inspectors/editors in the list are unbound and destroyed
             // before the assets they point at disappear.

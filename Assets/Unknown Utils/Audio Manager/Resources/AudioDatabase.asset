@@ -13,6 +13,5 @@ MonoBehaviour:
   m_Name: AudioDatabase
   m_EditorClassIdentifier: Assembly-CSharp::Unknown.Manager.AudioManager.AudioDatabase
   audioGroups:
-  - {fileID: 11400000, guid: e606e5dfcfccb8a47ba2c3e44d6c1972, type: 2}
+  - {fileID: 11400000, guid: 1ded9398e1664ed49b39174855a89469, type: 2}
   - {fileID: 11400000, guid: c46ebb0d7e689af459b9ef302c053e2d, type: 2}
-  - {fileID: 11400000, guid: 0f97f10a84b853348be0d02ced412d7d, type: 2}

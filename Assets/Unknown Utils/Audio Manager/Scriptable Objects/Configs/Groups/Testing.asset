@@ -10,10 +10,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: dd45154eb7704644dad7ecb693d88411, type: 3}
-  m_Name: Demo 2
+  m_Name: Testing
   m_EditorClassIdentifier: UnknownUtils.AudioManager::Unknown.Manager.AudioManager.UnknownAudioGroup
-  groupName: Demo 2
-  audioConfigs:
-  - {fileID: 11400000, guid: 78ac92f0a30316444b89b013e9ee51ec, type: 2}
-  - {fileID: 11400000, guid: e9f442e03f6276e45902f9592592233b, type: 2}
-  - {fileID: 11400000, guid: 5fc2d42cfe082d846b133a689a598778, type: 2}
+  groupName: Testing
+  audioConfigs: []

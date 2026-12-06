@@ -10,11 +10,11 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 817102e133a9f8f43bc06c93c3dadea6, type: 3}
-  m_Name: Hello World 2
+  m_Name: Friend
   m_EditorClassIdentifier: UnknownUtils.AudioManager::Unknown.Manager.AudioManager.UnknownAudioConfig
   audioID:
-    id: Hello World 2
-    groupName: Demo 2
+    id: Friend
+    groupName: Demo
   masterVolume: {x: 0, y: 0}
   pitch: {x: 0, y: 1}
   isLoop: 0

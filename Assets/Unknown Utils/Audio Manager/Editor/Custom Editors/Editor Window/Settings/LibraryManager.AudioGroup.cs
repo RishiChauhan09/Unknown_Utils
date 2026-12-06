@@ -316,14 +316,16 @@ namespace Unknown.Manager.AudioManager {
             if(!AudioDatabase.IsAudioGroupValid(selectedName, out UnknownAudioGroup audioGroup) || audioGroup == null)
                 return;
 
-            if(audioGroup.audioConfigs != null && audioGroup.audioConfigs.Count > 0) {
-                EditorUtility.DisplayDialog("Audio group deletion", "Make sure there is no audio config in audio group you want to delete", "Ok");
-                return;
-            }
+            //if(audioGroup.audioConfigs != null && audioGroup.audioConfigs.Count > 0) {
+            //    EditorUtility.DisplayDialog("Audio group deletion", "Make sure there is no audio config in audio group you want to delete", "Ok");
+            //    return;
+            //}
 
             string message = $"You sure you want to delete {audioGroup.groupName}";
 
-            if(!EditorUtility.DisplayDialog("Delete Audio Group", message + "\nThis cannot be undone.", "Delete", "Cancel"))
+            if(!EditorUtility.DisplayDialog("Delete Audio Group", message 
+                + "\nThis cannot be undone." 
+                + "\n Also all audio configs will be deleted", "Delete", "Cancel"))
                 return;
 
             string pathToDelete = AssetDatabase.GetAssetPath(audioGroup);
@@ -333,6 +335,10 @@ namespace Unknown.Manager.AudioManager {
                 Debug.LogError($"Failed to delete audio group asset at {pathToDelete}");
                 return;
             }
+
+            List<int> indices = Enumerable.Range(0, audioGroup.audioConfigs.Count).Reverse().ToList();
+
+            RemoveAudioConfg(audioGroup, indices, false);
 
             Undo.RecordObject(audioDatabase, "Remove Audio Group");
             audioDatabase.audioGroups.RemoveAll(g => g == null || g == audioGroup);
