@@ -68,6 +68,37 @@ namespace Unknown.Manager.AudioManager {
         private const string PROJECT_PATH_TEXT_FIELD = "ProjectPathTextField";
         private TextField projectPathTextField;
 
+        // =================== Stats ===================
+        private const string STATS_AUDIO_GROUP = "Stats_AudioGroups";
+        private Label statsAudioGroups;
+
+        private const string STATS_AUDIO_CONFIG = "Stats_AudioConfigs";
+        private Label statsAudioConfigs;
+
+        private const string STATS_AUDIO_TYPES = "Stats_AudioTypes";
+        private Label statsAudioTypes;
+
+        private const string STATS_EMPTY_AUDIO_GROUPS = "Stats_EmptyAudioGroups";
+        private Label statsEmptyAudioGroups;
+
+        private const string STATS_CLIP_REFERENCES = "Stats_ClipReferences";
+        private Label statsClipReferences;
+
+        private const string STATS_MISSING_CLIPS = "Stats_MissingClips";
+        private Label statsMissingClips;
+
+        private const string STATS_MONO_CLIPS = "Stats_MonoClips";
+        private Label statsMonoClips;
+
+        private const string STATS_STEREO_CLIPS = "Stats_StereoClips";
+        private Label statsStereoClips;
+
+        private const string STATS_EMPTY_CONFIGS = "Stats_EmptyConfigs";
+        private Label statsEmptyConfigs;
+
+        private const string STATS_PIE_CHART = "PieChartVisualElement";
+        private VisualElement statsPieChart;
+
         #endregion
 
         // private cache 

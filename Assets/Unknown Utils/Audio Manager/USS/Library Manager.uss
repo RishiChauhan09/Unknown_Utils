@@ -35,10 +35,51 @@
     flex-shrink: 0;
 }
 
+.statsSingleContainer {
+    height: 100px;
+    flex-grow: 1;
+    background-color: rgb(47, 47, 47);
+    border-top-width: 1px;
+    border-right-width: 1px;
+    border-bottom-width: 1px;
+    border-left-width: 1px;
+    border-left-color: rgb(84, 84, 84);
+    border-right-color: rgb(84, 84, 84);
+    border-top-color: rgb(84, 84, 84);
+    border-bottom-color: rgb(84, 84, 84);
+    border-top-left-radius: 8px;
+    border-top-right-radius: 8px;
+    border-bottom-right-radius: 8px;
+    border-bottom-left-radius: 8px;
+    margin-top: 11px;
+    margin-bottom: 11px;
+    margin-right: 5px;
+    margin-left: 5px;
+    padding-top: 5px;
+    padding-left: 5px;
+}
 
+.statsMultipleContainer {
+    justify-content: space-evenly;
+}
 
+.statsSingleContainer-Header {
+    font-size: 15px;
+    margin-bottom: 7px;
+    margin-left: 3px;
+    margin-top: 5px;
+    color: rgb(152, 152, 152);
+}
 
+.statsSingleContainer-Info {
+    font-size: 30px;
+    -unity-font-style: bold;
+    margin-left: 3px;
+}
 
-
-
-
+.statsHeader {
+    -unity-font-style: bold;
+    font-size: 21px;
+    margin-top: 14px;
+    margin-left: 7px;
+}
